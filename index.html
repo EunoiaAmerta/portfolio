@@ -522,21 +522,30 @@
 <script>
   (function () {
     var links = Array.prototype.slice.call(document.querySelectorAll('nav.links a'));
-    var map = {};
-    links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
-    if (!('IntersectionObserver' in window)) return;
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        links.forEach(function (a) { a.classList.remove('is-active'); a.removeAttribute('aria-current'); });
-        var a = map[e.target.id];
-        if (a) { a.classList.add('is-active'); a.setAttribute('aria-current', 'true'); }
+    var ids = links.map(function (a) { return a.getAttribute('href').slice(1); });
+    var sections = ids.map(function (id) { return document.getElementById(id); });
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var line = window.scrollY + window.innerHeight * 0.35;
+      var active = -1;
+      sections.forEach(function (el, i) {
+        if (el && el.getBoundingClientRect().top + window.scrollY <= line) active = i;
       });
-    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
-    Object.keys(map).forEach(function (id) {
-      var el = document.getElementById(id);
-      if (el) io.observe(el);
-    });
+      links.forEach(function (a, i) {
+        var on = i === active;
+        a.classList.toggle('is-active', on);
+        if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+    }
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
   })();
 </script>
 
