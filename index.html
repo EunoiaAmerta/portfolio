@@ -8,7 +8,20 @@
 <meta property="og:title" content="Graha — Software Developer">
 <meta property="og:description" content="Informatics Engineering student at PENS. Shipped an Android sign-language translator, a full-stack booking platform, and a released ticketing system's API.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://eunoiaamerta.github.io/portfolio/">
+<meta property="og:image" content="https://eunoiaamerta.github.io/portfolio/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Graha — Software Developer portfolio">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Graha — Software Developer">
+<meta name="twitter:description" content="Informatics Engineering student at PENS. Android, web, and QA automation.">
+<meta name="twitter:image" content="https://eunoiaamerta.github.io/portfolio/assets/og.png">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0c0907">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090a'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' fill='%23d8bd8e' text-anchor='middle'%3EG%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -297,6 +310,26 @@
   footer .up:hover{color:var(--accent);text-decoration:none}
   footer .mid{text-align:center}
   @media(max-width:620px){footer{grid-template-columns:1fr;justify-items:start}footer .up{justify-self:start}footer .mid{text-align:left}}
+
+  /* chrome + print */
+  ::selection{background:rgba(224,170,96,.28);color:var(--text)}
+  html{scrollbar-color:#3a2c1c #0c0907;scrollbar-width:thin}
+  ::-webkit-scrollbar{width:11px;height:11px}
+  ::-webkit-scrollbar-track{background:#0c0907}
+  ::-webkit-scrollbar-thumb{background:#33271a;border:3px solid #0c0907;border-radius:999px}
+  ::-webkit-scrollbar-thumb:hover{background:#4a3826}
+  @media print{
+    :root{--text:#111;--muted:#444;--accent:#7a4a12;--line:#ccc;--line-strong:#999;--bg:#fff}
+    body{background:#fff;color:#111}
+    body::before,body::after{display:none}
+    header.nav,.statusbar,.overlay,.marquee,.hero .sigil,.sec-head::before,.hero h1 .ch{display:none!important}
+    .hero h1 .ch{opacity:1!important;transform:none!important;animation:none!important}
+    section,.paper{background:#fff!important;color:#111!important;padding:18px 0;border-color:#ccc}
+    .paper{--text:#111;--muted:#444;--accent:#7a4a12}
+    a{color:#111;text-decoration:underline}
+    .btn,.tag,.demo{border-color:#999;color:#111;background:none}
+    .browser,.phones{box-shadow:none}
+  }
   :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 </style>
 </head>
