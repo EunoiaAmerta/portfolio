@@ -135,7 +135,7 @@
   /* sigil */
   .hero{position:relative;overflow:hidden}
   .hero .wrap{position:relative}
-  .hero .sigil{position:absolute;right:2%;top:10%;width:min(36vw,420px);height:auto;color:var(--accent);opacity:.09;pointer-events:none;z-index:0}
+  .hero .sigil{position:absolute;right:1%;top:9%;width:min(38vw,440px);height:auto;color:var(--accent);opacity:.18;pointer-events:none;z-index:0}
   .hero .wrap > *:not(.sigil){position:relative;z-index:1}
   @media(max-width:900px){.hero .sigil{width:66vw;right:-14%;top:4%;opacity:.06}}
 
@@ -373,14 +373,23 @@
         <span>Surabaya, Indonesia</span>
       </div>
       <div class="horizon" aria-hidden="true"></div>
-      <svg class="sigil" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true">
-        <circle cx="100" cy="100" r="92"/>
-        <circle cx="100" cy="100" r="72" stroke-dasharray="1.5 7"/>
-        <path d="M100.0 186.0L85.0 156.0L57.0 174.5L59.0 141.0L25.5 143.0L44.0 115.0L14.0 100.0L44.0 85.0L25.5 57.0L59.0 59.0L57.0 25.5L85.0 44.0L100.0 14.0L115.0 44.0L143.0 25.5L141.0 59.0L174.5 57.0L156.0 85.0L186.0 100.0L156.0 115.0L174.5 143.0L141.0 141.0L143.0 174.5L115.0 156.0Z"/>
-        <path d="M100 34 L110 92 L100 106 L90 92 Z"/>
-        <path d="M100 166 L110 108 L100 94 L90 108 Z"/>
-        <circle cx="100" cy="100" r="18"/>
-        <circle cx="100" cy="100" r="6"/>
+      <svg class="sigil" viewBox="0 0 320 320" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" aria-hidden="true">
+        <circle cx="160" cy="160" r="150"/>
+        <circle cx="160" cy="160" r="138"/>
+        <path d="M298.0 160.0L310.0 160.0M296.8 178.0L300.8 178.5M293.3 195.7L297.2 196.8M287.5 212.8L291.2 214.3M279.5 229.0L289.9 235.0M269.5 244.0L272.7 246.4M257.6 257.6L260.4 260.4M244.0 269.5L246.4 272.7M229.0 279.5L235.0 289.9M212.8 287.5L214.3 291.2M195.7 293.3L196.8 297.2M178.0 296.8L178.5 300.8M160.0 298.0L160.0 310.0M142.0 296.8L141.5 300.8M124.3 293.3L123.2 297.2M107.2 287.5L105.7 291.2M91.0 279.5L85.0 289.9M76.0 269.5L73.6 272.7M62.4 257.6L59.6 260.4M50.5 244.0L47.3 246.4M40.5 229.0L30.1 235.0M32.5 212.8L28.8 214.3M26.7 195.7L22.8 196.8M23.2 178.0L19.2 178.5M22.0 160.0L10.0 160.0M23.2 142.0L19.2 141.5M26.7 124.3L22.8 123.2M32.5 107.2L28.8 105.7M40.5 91.0L30.1 85.0M50.5 76.0L47.3 73.6M62.4 62.4L59.6 59.6M76.0 50.5L73.6 47.3M91.0 40.5L85.0 30.1M107.2 32.5L105.7 28.8M124.3 26.7L123.2 22.8M142.0 23.2L141.5 19.2M160.0 22.0L160.0 10.0M178.0 23.2L178.5 19.2M195.7 26.7L196.8 22.8M212.8 32.5L214.3 28.8M229.0 40.5L235.0 30.1M244.0 50.5L246.4 47.3M257.6 62.4L260.4 59.6M269.5 76.0L272.7 73.6M279.5 91.0L289.9 85.0M287.5 107.2L291.2 105.7M293.3 124.3L297.2 123.2M296.8 142.0L300.8 141.5" stroke-width="0.9" opacity=".8"/>
+        <circle cx="160" cy="160" r="96"/>
+        <g clip-path="url(#sigilClip)">
+          <circle cx="160" cy="122" r="44"/>
+          <path d="M148.6 164.5 A44 44 0 1 1 148.6 79.5 L151.2 89.2 A34 34 0 1 0 151.2 154.8 Z" fill="currentColor" stroke="none"/>
+          <circle cx="218" cy="72" r="7"/>
+          <circle cx="88" cy="126" r="2" fill="currentColor"/>
+          <circle cx="236" cy="132" r="1.8" fill="currentColor"/>
+          <circle cx="120" cy="66" r="1.6" fill="currentColor"/>
+          <path d="M64 202 C 96 186, 122 200, 156 195 S 214 182, 256 202
+M64 222 C 102 208, 132 220, 168 215 S 224 203, 256 222
+M64 242 C 110 228, 140 240, 176 235 S 228 226, 256 242" stroke-width="1"/>
+        </g>
+        <defs><clipPath id="sigilClip"><circle cx="160" cy="160" r="96"/></clipPath></defs>
       </svg>
     </div>
   </section>
