@@ -230,6 +230,27 @@
   .index .used{font-family:var(--mono);font-size:10.5px;letter-spacing:.03em;color:var(--muted);white-space:nowrap}
   @media(max-width:720px){.skills{grid-template-columns:1fr;gap:26px}}
 
+
+  /* ivory paper section */
+  .paper{
+    --text:#17120c;
+    --muted:#5d5346;
+    --line:rgba(23,18,12,.16);
+    --line-strong:rgba(23,18,12,.32);
+    --accent:#8a5a20;
+    background:#e3dcc6;
+    color:var(--text);
+    padding:104px 0;
+    border-top:0;
+    border-bottom:0;
+  }
+  .paper .edu h3{color:var(--text)}
+  .paper .edu p{color:var(--muted)}
+  .paper .edu .gpa{color:var(--accent)}
+  .paper .label{color:#6d6252}
+  .paper .sec-head::before{opacity:.06;top:-30px}
+  .paper h2{color:var(--text)}
+
   /* education */
   .edu{display:grid;grid-template-columns:1fr 1fr;gap:36px}
   .edu h3{margin:0 0 8px;font-size:18px;font-weight:600}
@@ -493,7 +514,7 @@
     </div>
   </section>
 
-  <section>
+  <section class="paper">
     <div class="wrap">
       <div class="sec-head" data-ghost="Background">
         <p class="label">Education &amp; Honors</p>
