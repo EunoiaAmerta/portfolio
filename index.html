@@ -23,7 +23,6 @@
   (function () {
     try {
       if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      if (sessionStorage.getItem('booted')) return;
       document.documentElement.classList.add('booting');
     } catch (e) {}
   })();
@@ -109,6 +108,10 @@
     font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
   .boot-top{top:22px}
   .boot-bottom{bottom:24px}
+  .boot-log{min-height:74px;margin-top:16px;text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);line-height:1.85}
+  .boot-log span{display:block;opacity:0;animation:logIn .3s ease forwards}
+  .boot-log span b{color:var(--accent);font-weight:500}
+  @keyframes logIn{to{opacity:1}}
   .boot-pct{color:var(--accent);min-width:34px}
   .boot-bar{flex:1;height:1px;background:rgba(224,170,96,.18);position:relative;overflow:hidden}
   .boot-bar i{position:absolute;left:0;top:0;height:1px;width:0;background:var(--accent);transition:width .12s linear}
@@ -117,7 +120,7 @@
     animation:bootIn 1s cubic-bezier(.2,.75,.2,1) .05s forwards}
   .boot-sweep{position:absolute;width:min(46vw,340px);height:auto;pointer-events:none;opacity:.95}
   .boot-sweep circle{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-dasharray:170 940;stroke-dashoffset:0;
-    transform-origin:180px 180px;animation:bootSweep 1.15s cubic-bezier(.4,0,.2,1) forwards}
+    transform-origin:180px 180px;animation:bootSweep 2.4s cubic-bezier(.4,0,.2,1) forwards}
   @keyframes bootIn{to{opacity:1;transform:none}}
   @keyframes bootSweep{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
   @media(prefers-reduced-motion:reduce){.boot{display:none!important}}
@@ -396,6 +399,7 @@
 </svg>
     <svg class="boot-sweep" viewBox="0 0 360 360" aria-hidden="true"><circle cx="180" cy="180" r="176"/></svg>
   </div>
+  <div class="boot-log" id="bootLog" aria-hidden="true"></div>
   <div class="boot-bottom">
     <span class="boot-pct" id="bootPct">000</span>
     <span class="boot-bar"><i id="bootFill"></i></span>
@@ -855,7 +859,25 @@
     if (!boot || !root.classList.contains('booting')) return;
     var pct = document.getElementById('bootPct');
     var fill = document.getElementById('bootFill');
-    var dur = 1150, start = performance.now(), done = false;
+    var log = document.getElementById('bootLog');
+    var sigil = boot.querySelector('.boot-sigil');
+    var dur = 2400, start = performance.now(), done = false;
+    var lines = [
+      ['> boot sequence', 200],
+      ['> mounting <b>records</b>', 700],
+      ['> verifying <b>index</b> 01-04', 1200],
+      ['> eclipse <b>aligned</b>', 1700],
+      ['> ready', 2150]
+    ];
+    var timers = [];
+    lines.forEach(function (item) {
+      timers.push(setTimeout(function () {
+        if (done || !log) return;
+        var span = document.createElement('span');
+        span.innerHTML = item[0];
+        log.appendChild(span);
+      }, item[1]));
+    });
     function setUI(p) {
       pct.textContent = String(p).padStart(3, '0');
       fill.style.width = p + '%';
@@ -863,13 +885,47 @@
     function finish() {
       if (done) return;
       done = true;
+      timers.forEach(clearTimeout);
       setUI(100);
-      boot.classList.add('boot-done');
-      try { sessionStorage.setItem('booted', '1'); } catch (e) {}
-      setTimeout(function () {
-        if (boot.parentNode) boot.parentNode.removeChild(boot);
-        root.classList.remove('booting');
-      }, 900);
+      if (log) log.innerHTML = '';
+      var hero = document.querySelector('.hero .sigil');
+      var move = null;
+      if (hero && sigil) {
+        var a = sigil.getBoundingClientRect();
+        var b = hero.getBoundingClientRect();
+        if (a.width && b.width) {
+          move = {
+            dx: (b.left + b.width / 2) - (a.left + a.width / 2),
+            dy: (b.top + b.height / 2) - (a.top + a.height / 2),
+            s: b.width / a.width
+          };
+        }
+      }
+      boot.querySelectorAll('.boot-top, .boot-bottom, .boot-log, .boot-sweep').forEach(function (el) {
+        el.style.transition = 'opacity .5s ease';
+        el.style.opacity = '0';
+      });
+      if (move && sigil) {
+        sigil.style.animation = 'none';
+        sigil.style.opacity = '1';
+        sigil.style.transform = 'none';
+        // force layout, then animate to the hero sigil position
+        void sigil.offsetWidth;
+        sigil.style.transition = 'transform .95s cubic-bezier(.65,0,.15,1), opacity .95s ease';
+        sigil.style.transform = 'translate(' + move.dx.toFixed(1) + 'px,' + move.dy.toFixed(1) + 'px) scale(' + move.s.toFixed(3) + ')';
+        sigil.style.opacity = '0.18';
+        setTimeout(function () { boot.classList.add('boot-done'); }, 520);
+        setTimeout(function () {
+          root.classList.remove('booting');
+          if (boot.parentNode) boot.parentNode.removeChild(boot);
+        }, 1150);
+      } else {
+        boot.classList.add('boot-done');
+        setTimeout(function () {
+          root.classList.remove('booting');
+          if (boot.parentNode) boot.parentNode.removeChild(boot);
+        }, 900);
+      }
     }
     function tick(now) {
       if (done) return;
