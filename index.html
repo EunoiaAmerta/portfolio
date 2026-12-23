@@ -120,7 +120,9 @@
   section{padding:96px 0;border-top:1px solid var(--line)}
   .hero + section{border-top:0;padding-top:0}
   .metrics-sec{border-top:0;padding:64px 0 96px}
-  .sec-head{margin-bottom:40px}
+  .sec-head{margin-bottom:40px;position:relative;z-index:0}
+  .sec-head::before{content:attr(data-ghost);position:absolute;right:-4px;top:-46px;z-index:-1;font-family:var(--serif);font-size:clamp(88px,13vw,168px);line-height:.78;color:var(--accent);opacity:.07;letter-spacing:-.02em;pointer-events:none;user-select:none;white-space:nowrap}
+  .sec-head + *{position:relative;z-index:1}
   .sec-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.01em;margin:10px 0 0}
 
   /* projects */
@@ -261,7 +263,7 @@
 
   <section id="work">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head" data-ghost="Work">
         <p class="label"><span class="idx">01</span>Selected Work</p>
         <h2>Projects</h2>
       </div>
@@ -363,7 +365,7 @@
 
   <section id="experience">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head" data-ghost="Experience">
         <p class="label"><span class="idx">02</span>Experience</p>
         <h2>Where I've worked</h2>
       </div>
@@ -381,7 +383,7 @@
 
   <section id="skills">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head" data-ghost="Skills">
         <p class="label"><span class="idx">03</span>Toolkit</p>
         <h2>Skills</h2>
       </div>
@@ -408,7 +410,7 @@
 
   <section>
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head" data-ghost="Background">
         <p class="label"><span class="idx">05</span>Education &amp; Honors</p>
         <h2>Background</h2>
       </div>
@@ -427,7 +429,9 @@
 
   <section id="contact" class="contact">
     <div class="wrap">
-      <p class="label accent"><span class="idx">04</span>Contact</p>
+      <div class="sec-head" data-ghost="Contact">
+        <p class="label accent"><span class="idx">04</span>Contact</p>
+      </div>
       <h2>Looking for an intern who ships.</h2>
       <p>I'm open to software development internships starting December 2026 — backend, web, mobile, or QA automation. WhatsApp is the fastest way to reach me.</p>
       <div class="cta">
