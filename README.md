@@ -29,6 +29,15 @@ Sections: hero → metrics → projects (Simbolo, SparkPens, SIGMA, TixDesk) →
 
 WhatsApp is the primary channel: https://wa.me/6282224124552
 
+## Design notes
+
+- Numbered sections (`01 Work` … `04 Contact`), tab nav marks and the active one via IntersectionObserver; every anchor has scroll-margin so the sticky header never covers a heading.
+- A mono marquee strip of stack keywords sits under the hero, with edge masks and a reduced-motion guard.
+- Oversized ghost serif words sit behind each section heading (decorative, aria-hidden via pseudo-element).
+- Project rows carry 01–04, a pull-quote metric, two bullets, and media offset ±18px on desktop.
+- Skills are an editorial index: name + dotted leader + the project it was used in (blank when it appears only on the CV).
+- Hero name animates letter by letter; footer has `Let's talk.` CTA, last-updated and back-to-top.
+
 ## Theme
 
 One theme: warm black (`#0c0907`), cream text (`#f4e9d8`), a single amber accent (`#e0a458`), serif display (Instrument Serif) + Inter body. The earlier Noir and Dune variants live in git history (commits up to `f3c2b73`).
