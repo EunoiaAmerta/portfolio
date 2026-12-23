@@ -129,6 +129,10 @@
   .project{display:grid;grid-template-columns:1.02fr .98fr;gap:40px;align-items:center;padding:44px 0;border-bottom:1px solid var(--line)}
   .project:last-child{border-bottom:0;padding-bottom:0}
   .project:nth-child(even) .shot{order:-1}
+  .pnum{font-family:var(--mono);font-size:10px;color:var(--accent);margin-right:9px;letter-spacing:.06em;opacity:.85}
+  .pull{display:flex;align-items:baseline;gap:14px;padding-top:16px;margin:4px 0 18px;border-top:1px solid var(--line)}
+  .pull b{font-family:var(--serif);font-weight:400;font-size:clamp(38px,4.6vw,54px);line-height:.95;color:var(--accent);letter-spacing:-.01em;white-space:nowrap}
+  .pull span{font-size:12.5px;color:var(--muted);line-height:1.4;max-width:26ch}
   .project h3{font-size:23px;letter-spacing:-.02em;margin:10px 0 10px;font-weight:600;text-wrap:balance}
   .project p{color:var(--muted);margin:0 0 16px;font-size:15px}
   .project ul{margin:0 0 18px;padding-left:18px;color:var(--muted);font-size:14px}
@@ -166,6 +170,10 @@
     .phones{gap:12px;padding:18px 14px}
     .phones.pair .phone:nth-child(2){display:none}
     .phones.pair{aspect-ratio:1/1;padding:22px}
+  }
+  @media(min-width:861px){
+    .project:nth-child(odd) .shot{transform:translateY(18px)}
+    .project:nth-child(even) .shot{transform:translateY(-18px)}
   }
   @media(max-width:860px){
     .project{grid-template-columns:1fr;gap:26px}
@@ -270,13 +278,13 @@
 
       <article class="project">
         <div>
-          <p class="label">Android · ML · Dec 2026</p>
+          <p class="label"><span class="pnum">01</span>Android · ML · Dec 2026</p>
           <h3>Simbolo — On-Device SIBI Sign-Language Translator</h3>
           <p>Real-time Android app converting Indonesian Sign Language (SIBI) fingerspelling into text, entirely on device.</p>
+          <div class="pull"><b>98.95%</b><span>test accuracy, up from 93.49% after retraining</span></div>
           <ul>
             <li><b>Pipeline:</b> CameraX → MediaPipe HandLandmarker (2 hands, 21 landmarks) → TFLite classifier for <b>24 static letters</b>.</li>
-            <li><b>Hot-swappable model package:</b> sha256 + feature_version validation, zip import, no APK rebuild.</li>
-            <li>Raised test accuracy from <b>93.49% to 98.95%</b>; fixed a front-camera landmark-rotation defect (C: 61% → 99.9%) covered by Python↔Kotlin parity tests.</li>
+            <li><b>Hot-swappable model package:</b> sha256 + feature_version validation, zip import, no APK rebuild; a front-camera rotation defect was fixed (61% → 99.9%) under Python↔Kotlin parity tests.</li>
           </ul>
           <div class="tags"><span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span><span class="tag">MediaPipe</span><span class="tag">TFLite</span></div>
           <div class="plinks">
@@ -292,11 +300,12 @@
 
       <article class="project">
         <div>
-          <p class="label">Full-Stack Web · Feb 2026</p>
+          <p class="label"><span class="pnum">02</span>Full-Stack Web · Feb 2026</p>
           <h3>SparkPens — Room Booking Platform &amp; REST API</h3>
           <p>Room booking platform for the Informatics Engineering study program at PENS. Designed, built, and deployed.</p>
+          <div class="pull"><b>15</b><span>REST endpoints designed, built and documented</span></div>
           <ul>
-            <li>RESTful API over PostgreSQL (Neon) with <b>15 endpoints</b> (Auth, Bookings, Rooms), documented in Swagger / OAS 3.0.</li>
+            <li>PostgreSQL (Neon) schema and Swagger / OAS 3.0 docs across Auth, Bookings and Rooms.</li>
             <li>Guest and authenticated flows with role-based access; booking state reviewed by an admin.</li>
           </ul>
           <div class="tags"><span class="tag">REST API</span><span class="tag">PostgreSQL</span><span class="tag">Neon</span><span class="tag">Swagger</span></div>
@@ -314,12 +323,13 @@
 
       <article class="project">
         <div>
-          <p class="label">Web · Feb–Mar 2026</p>
+          <p class="label"><span class="pnum">03</span>Web · Feb–Mar 2026</p>
           <h3>SIGMA — Student Point &amp; Academic Monitoring</h3>
           <p>Next.js dashboard for SMA Negeri 1 Pare, integrated with the Google Sheets API and delivered in under four weeks for one pilot class.</p>
+          <div class="pull"><b>4&nbsp;wks</b><span>from kickoff to a live pilot class</span></div>
           <ul>
             <li>Validated auth flows and duplicate-free data synchronisation with the Sheets backend.</li>
-            <li>Shipped to a live pilot with a real class.</li>
+            <li>Shipped to a real class and handed over to the school.</li>
           </ul>
           <div class="demo">Demo — email: <b>guest@sma.belajar.id</b> · password: <b>12345</b></div>
           <div class="tags"><span class="tag">Next.js</span><span class="tag">Google Sheets API</span><span class="tag">Auth</span></div>
@@ -337,14 +347,13 @@
 
       <article class="project">
         <div>
-          <p class="label">Platform · Apr–Dec 2026</p>
+          <p class="label"><span class="pnum">04</span>Platform · Apr–Dec 2026</p>
           <h3>TixDesk — Help Desk Ticketing Platform</h3>
           <p>Product-based learning project at PENS. Three roles (Admin, Agent, End User), released on Google Play.</p>
+          <div class="pull"><b>78</b><span>test cases verified before release, 87.84% pass rate</span></div>
           <ul>
-            <li>Owned the <b>API and data design</b>: REST endpoints, relational schema, state-machine flows across 3 roles.</li>
-            <li>Served as Product Owner, translating stakeholder requirements into sprint priorities.</li>
-            <li>Playwright API suite against the real ASP.NET Core + PostgreSQL backend, including negative and rate-limit (HTTP 429) suites, CI-ready.</li>
-            <li>Verified the released app with <b>78 test cases</b> across REST API, Web Admin, Android, E2E — <b>13 defects</b> logged, <b>87.84%</b> pre-release pass rate.</li>
+            <li>Owned the <b>API and data design</b> as Product Owner: REST endpoints, relational schema and state machines across 3 roles.</li>
+            <li>Playwright suite against the real ASP.NET Core + PostgreSQL backend (negative and HTTP 429 cases); 22 Maestro mobile flows in a two-job CI pipeline.</li>
           </ul>
           <div class="tags"><span class="tag">ASP.NET Core</span><span class="tag">PostgreSQL</span><span class="tag">Playwright</span><span class="tag">Maestro</span></div>
           <div class="plinks">
