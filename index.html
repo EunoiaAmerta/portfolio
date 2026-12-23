@@ -88,6 +88,15 @@
   @media(max-width:680px){nav.links{display:none}}
 
 
+
+  /* status bar */
+  .statusbar{position:fixed;left:0;right:0;bottom:0;z-index:40;height:30px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 14px;background:rgba(8,7,6,.86);backdrop-filter:blur(10px);border-top:1px solid var(--line);font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .statusbar b{color:var(--accent);font-weight:500}
+  .sb-track{position:absolute;left:0;top:-1px;height:1px;width:100%;background:transparent}
+  .sb-fill{display:block;height:1px;width:0;background:var(--accent);transition:width .12s linear}
+  @media(max-width:560px){.statusbar{font-size:9px;letter-spacing:.1em;padding:0 10px}.sb-right{display:none}}
+  footer{padding-bottom:70px}
+
   /* index overlay */
   .nav-right{display:flex;align-items:center;gap:22px}
   .index-btn{appearance:none;border:1px solid var(--line-strong);background:transparent;color:var(--text);font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;padding:8px 14px;border-radius:999px;cursor:pointer;transition:border-color .18s ease,background .18s ease,color .18s ease}
@@ -619,6 +628,12 @@
   })();
 </script>
 
+<div class="statusbar" aria-hidden="true">
+  <span class="sb-track"><span class="sb-fill" id="sbFill"></span></span>
+  <span class="sb-left">Scroll <b id="sbPct">000</b>%</span>
+  <span class="sb-right">Available · Dec 2026 · Surabaya</span>
+</div>
+
 <div class="overlay" id="indexOverlay" role="dialog" aria-modal="true" aria-label="Site index" hidden>
   <div class="overlay-inner">
     <div class="overlay-top">
@@ -695,6 +710,32 @@
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && !overlay.hidden) close();
     });
+  })();
+</script>
+
+<script>
+  (function () {
+    var fill = document.getElementById('sbFill');
+    var pct = document.getElementById('sbPct');
+    if (!fill || !pct) return;
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var doc = document.documentElement;
+      var max = doc.scrollHeight - window.innerHeight;
+      var y = window.scrollY;
+      var p = max > 0 ? Math.min(100, Math.max(0, (y / max) * 100)) : 0;
+      if (max > 0 && y >= max - 1) p = 100;
+      fill.style.width = p + '%';
+      pct.textContent = String(Math.round(p)).padStart(3, '0');
+    }
+    window.addEventListener('scroll', function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(update);
+    }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
   })();
 </script>
 </body>
