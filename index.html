@@ -192,10 +192,15 @@
   .exp li::marker{color:var(--accent)}
 
   /* skills */
-  .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:30px 54px}
-  .skill-group h4{margin:0 0 12px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:600}
-  .skill-group .tags{margin:0}
-  @media(max-width:720px){.skills{grid-template-columns:1fr;gap:24px}}
+  .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:34px 60px}
+  .skill-group h4{margin:0 0 4px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .index{list-style:none;margin:0;padding:0}
+  .index li{display:flex;align-items:baseline;gap:8px;padding:7px 0;font-size:14.5px;color:var(--text)}
+  .index .k{white-space:nowrap}
+  .index .dots{flex:1;min-width:24px;height:1px;transform:translateY(-4px);background-image:repeating-linear-gradient(90deg,rgba(224,170,96,.34) 0 1px,transparent 1px 5px)}
+  .index li.empty .dots{visibility:hidden}
+  .index .used{font-family:var(--mono);font-size:10.5px;letter-spacing:.03em;color:var(--muted);white-space:nowrap}
+  @media(max-width:720px){.skills{grid-template-columns:1fr;gap:26px}}
 
   /* education */
   .edu{display:grid;grid-template-columns:1fr 1fr;gap:36px}
@@ -399,19 +404,50 @@
       <div class="skills">
         <div class="skill-group">
           <h4>Mobile &amp; ML</h4>
-          <div class="tags"><span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span><span class="tag">CameraX</span><span class="tag">MediaPipe</span><span class="tag">TensorFlow / Keras</span><span class="tag">TFLite</span></div>
+          <ul class="index">
+            <li><span class="k">Kotlin</span><i class="dots"></i><span class="used">Simbolo</span></li>
+            <li><span class="k">Jetpack Compose</span><i class="dots"></i><span class="used">Simbolo</span></li>
+            <li><span class="k">CameraX</span><i class="dots"></i><span class="used">Simbolo</span></li>
+            <li><span class="k">MediaPipe</span><i class="dots"></i><span class="used">Simbolo</span></li>
+            <li><span class="k">TensorFlow / Keras</span><i class="dots"></i><span class="used">Simbolo</span></li>
+            <li><span class="k">TFLite</span><i class="dots"></i><span class="used">Simbolo</span></li>
+          </ul>
         </div>
         <div class="skill-group">
           <h4>Web &amp; Backend</h4>
-          <div class="tags"><span class="tag">ASP.NET Core (C#)</span><span class="tag">REST API design</span><span class="tag">PostgreSQL</span><span class="tag">Neon</span><span class="tag">React</span><span class="tag">Next.js</span><span class="tag">Swagger (OAS 3.0)</span></div>
+          <ul class="index">
+            <li><span class="k">ASP.NET Core (C#)</span><i class="dots"></i><span class="used">TixDesk</span></li>
+            <li><span class="k">REST API design</span><i class="dots"></i><span class="used">TixDesk · SparkPens</span></li>
+            <li><span class="k">PostgreSQL</span><i class="dots"></i><span class="used">TixDesk · SparkPens</span></li>
+            <li><span class="k">Neon</span><i class="dots"></i><span class="used">SparkPens</span></li>
+            <li><span class="k">Swagger (OAS 3.0)</span><i class="dots"></i><span class="used">SparkPens</span></li>
+            <li class="empty"><span class="k">React</span><i class="dots"></i><span class="used"></span></li>
+            <li><span class="k">Next.js</span><i class="dots"></i><span class="used">SIGMA</span></li>
+          </ul>
         </div>
         <div class="skill-group">
           <h4>Languages</h4>
-          <div class="tags"><span class="tag">Kotlin</span><span class="tag">Java</span><span class="tag">Python</span><span class="tag">C#</span><span class="tag">JavaScript</span><span class="tag">TypeScript</span><span class="tag">SQL</span></div>
+          <ul class="index">
+            <li><span class="k">Kotlin</span><i class="dots"></i><span class="used">Simbolo</span></li>
+            <li class="empty"><span class="k">Java</span><i class="dots"></i><span class="used"></span></li>
+            <li><span class="k">Python</span><i class="dots"></i><span class="used">Simbolo tests</span></li>
+            <li><span class="k">C#</span><i class="dots"></i><span class="used">TixDesk</span></li>
+            <li class="empty"><span class="k">JavaScript</span><i class="dots"></i><span class="used"></span></li>
+            <li class="empty"><span class="k">TypeScript</span><i class="dots"></i><span class="used"></span></li>
+            <li><span class="k">SQL</span><i class="dots"></i><span class="used">TixDesk · SparkPens</span></li>
+          </ul>
         </div>
         <div class="skill-group">
           <h4>QA &amp; Tools</h4>
-          <div class="tags"><span class="tag">Playwright</span><span class="tag">Postman / Newman</span><span class="tag">Maestro</span><span class="tag">Git / GitHub</span><span class="tag">Agile / Scrum</span><span class="tag">Trello</span><span class="tag">SSH</span></div>
+          <ul class="index">
+            <li><span class="k">Playwright</span><i class="dots"></i><span class="used">TixDesk</span></li>
+            <li class="empty"><span class="k">Postman / Newman</span><i class="dots"></i><span class="used"></span></li>
+            <li><span class="k">Maestro</span><i class="dots"></i><span class="used">TixDesk</span></li>
+            <li><span class="k">Git / GitHub</span><i class="dots"></i><span class="used">all projects</span></li>
+            <li><span class="k">Agile / Scrum</span><i class="dots"></i><span class="used">TixDesk</span></li>
+            <li class="empty"><span class="k">Trello</span><i class="dots"></i><span class="used"></span></li>
+            <li class="empty"><span class="k">SSH</span><i class="dots"></i><span class="used"></span></li>
+          </ul>
         </div>
       </div>
     </div>
