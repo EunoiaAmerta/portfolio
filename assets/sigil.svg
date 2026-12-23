@@ -1,16 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <circle cx="180" cy="180" r="170"/>
-  <path d="M350.0 180.0L341.0 180.0M347.4 209.5L338.6 208.0M339.7 238.1L331.3 235.1M327.2 265.0L319.4 260.5M310.2 289.3L303.3 283.5M289.3 310.2L283.5 303.3M265.0 327.2L260.5 319.4M238.1 339.7L235.1 331.3M209.5 347.4L208.0 338.6M180.0 350.0L180.0 341.0M150.5 347.4L152.0 338.6M121.9 339.7L124.9 331.3M95.0 327.2L99.5 319.4M70.7 310.2L76.5 303.3M49.8 289.3L56.7 283.5M32.8 265.0L40.6 260.5M20.3 238.1L28.7 235.1M12.6 209.5L21.4 208.0M10.0 180.0L19.0 180.0M12.6 150.5L21.4 152.0M20.3 121.9L28.7 124.9M32.8 95.0L40.6 99.5M49.8 70.7L56.7 76.5M70.7 49.8L76.5 56.7M95.0 32.8L99.5 40.6M121.9 20.3L124.9 28.7M150.5 12.6L152.0 21.4M180.0 10.0L180.0 19.0M209.5 12.6L208.0 21.4M238.1 20.3L235.1 28.7M265.0 32.8L260.5 40.6M289.3 49.8L283.5 56.7M310.2 70.7L303.3 76.5M327.2 95.0L319.4 99.5M339.7 121.9L331.3 124.9M347.4 150.5L338.6 152.0" stroke-width="0.9" opacity=".6"/>
-  <path d="M180.0 10.0L180.0 28.0" stroke-width="1.6" opacity=".9"/>
-  <circle cx="180" cy="180" r="152" stroke-width="1" opacity=".65"/>
-  <circle cx="180" cy="180" r="134" stroke-width="1.1" stroke-dasharray="2.5 9.2" opacity=".85"/>
-  <circle cx="180" cy="180" r="118" stroke-width="1.6"/>
-  <g clip-path="url(#cN3)">
-    <path d="M122.0 0.0V148.5M122.0 211.5V360.0M160.0 0.0V113.0M160.0 242.9V360.0M198.0 0.0V116.5M198.0 243.5V360.0M0.0 122.0H113.0M131.0 122.0H148.5M211.5 122.0H360.0M0.0 160.0H117.1M242.9 160.0H360.0M0.0 198.0H113.0M243.5 198.0H360.0" stroke-width="1.2" opacity=".85"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <g class="l-dial">
+    <circle cx="180" cy="180" r="170" pathLength="100"/>
+    <line class="l-tick" style="--i:0" x1="350.0" y1="180.0" x2="341.0" y2="180.0"/><line class="l-tick" style="--i:1" x1="347.4" y1="209.5" x2="338.6" y2="208.0"/><line class="l-tick" style="--i:2" x1="339.7" y1="238.1" x2="331.3" y2="235.1"/><line class="l-tick" style="--i:3" x1="327.2" y1="265.0" x2="319.4" y2="260.5"/><line class="l-tick" style="--i:4" x1="310.2" y1="289.3" x2="303.3" y2="283.5"/><line class="l-tick" style="--i:5" x1="289.3" y1="310.2" x2="283.5" y2="303.3"/><line class="l-tick" style="--i:6" x1="265.0" y1="327.2" x2="260.5" y2="319.4"/><line class="l-tick" style="--i:7" x1="238.1" y1="339.7" x2="235.1" y2="331.3"/><line class="l-tick" style="--i:8" x1="209.5" y1="347.4" x2="208.0" y2="338.6"/><line class="l-tick" style="--i:9" x1="180.0" y1="350.0" x2="180.0" y2="341.0"/><line class="l-tick" style="--i:10" x1="150.5" y1="347.4" x2="152.0" y2="338.6"/><line class="l-tick" style="--i:11" x1="121.9" y1="339.7" x2="124.9" y2="331.3"/><line class="l-tick" style="--i:12" x1="95.0" y1="327.2" x2="99.5" y2="319.4"/><line class="l-tick" style="--i:13" x1="70.7" y1="310.2" x2="76.5" y2="303.3"/><line class="l-tick" style="--i:14" x1="49.8" y1="289.3" x2="56.7" y2="283.5"/><line class="l-tick" style="--i:15" x1="32.8" y1="265.0" x2="40.6" y2="260.5"/><line class="l-tick" style="--i:16" x1="20.3" y1="238.1" x2="28.7" y2="235.1"/><line class="l-tick" style="--i:17" x1="12.6" y1="209.5" x2="21.4" y2="208.0"/><line class="l-tick" style="--i:18" x1="10.0" y1="180.0" x2="19.0" y2="180.0"/><line class="l-tick" style="--i:19" x1="12.6" y1="150.5" x2="21.4" y2="152.0"/><line class="l-tick" style="--i:20" x1="20.3" y1="121.9" x2="28.7" y2="124.9"/><line class="l-tick" style="--i:21" x1="32.8" y1="95.0" x2="40.6" y2="99.5"/><line class="l-tick" style="--i:22" x1="49.8" y1="70.7" x2="56.7" y2="76.5"/><line class="l-tick" style="--i:23" x1="70.7" y1="49.8" x2="76.5" y2="56.7"/><line class="l-tick" style="--i:24" x1="95.0" y1="32.8" x2="99.5" y2="40.6"/><line class="l-tick" style="--i:25" x1="121.9" y1="20.3" x2="124.9" y2="28.7"/><line class="l-tick" style="--i:26" x1="150.5" y1="12.6" x2="152.0" y2="21.4"/><line class="l-tick" style="--i:27" x1="180.0" y1="10.0" x2="180.0" y2="28.0"/><line class="l-tick" style="--i:28" x1="209.5" y1="12.6" x2="208.0" y2="21.4"/><line class="l-tick" style="--i:29" x1="238.1" y1="20.3" x2="235.1" y2="28.7"/><line class="l-tick" style="--i:30" x1="265.0" y1="32.8" x2="260.5" y2="40.6"/><line class="l-tick" style="--i:31" x1="289.3" y1="49.8" x2="283.5" y2="56.7"/><line class="l-tick" style="--i:32" x1="310.2" y1="70.7" x2="303.3" y2="76.5"/><line class="l-tick" style="--i:33" x1="327.2" y1="95.0" x2="319.4" y2="99.5"/><line class="l-tick" style="--i:34" x1="339.7" y1="121.9" x2="331.3" y2="124.9"/><line class="l-tick" style="--i:35" x1="347.4" y1="150.5" x2="338.6" y2="152.0"/>
   </g>
-  <circle cx="180" cy="180" r="48" stroke-width="3.2"/>
-  <path d="M165.2 225.7 A48 48 0 1 1 165.2 134.3 L169.5 147.7 A34 34 0 1 0 169.5 212.3 Z" fill="currentColor" stroke="none"/>
-  <circle cx="180" cy="180" r="4.6" fill="currentColor"/>
-  <circle cx="274.8" cy="274.8" r="5.2" fill="currentColor" stroke="#0c0907" stroke-width="5"/>
-  <defs><clipPath id="cN3"><circle cx="180" cy="180" r="118"/></clipPath></defs>
+  <g class="l-ring"><circle cx="180" cy="180" r="152" stroke-width="1" opacity=".65" pathLength="100"/></g>
+  <g class="l-orbit"><circle cx="180" cy="180" r="134" stroke-width="1.1" stroke-dasharray="2.5 9.2" opacity=".85"/></g>
+  <g class="l-weave">
+    <circle cx="180" cy="180" r="118" stroke-width="1.6" pathLength="100"/>
+    <g clip-path="url(#sigClip)"><path d="M122.0 0.0V148.5M122.0 211.5V360.0M160.0 0.0V113.0M160.0 242.9V360.0M198.0 0.0V116.5M198.0 243.5V360.0M0.0 122.0H113.0M131.0 122.0H148.5M211.5 122.0H360.0M0.0 160.0H117.1M242.9 160.0H360.0M0.0 198.0H113.0M243.5 198.0H360.0" stroke-width="1.2" opacity=".85"/></g>
+  </g>
+  <g class="l-eclipse">
+    <circle cx="180" cy="180" r="48" stroke-width="3.2" pathLength="100"/>
+    <path class="l-crescent" d="M165.2 225.7 A48 48 0 1 1 165.2 134.3 L169.5 147.7 A34 34 0 1 0 169.5 212.3 Z" fill="currentColor" stroke="none"/>
+    <circle class="l-dot" cx="180" cy="180" r="4.6" fill="currentColor"/>
+  </g>
+  <g class="l-spin"><circle class="l-sat" cx="274.8" cy="274.8" r="5.2" fill="currentColor" stroke="#0c0907" stroke-width="5"/></g>
+  <defs><clipPath id="sigClip"><circle cx="180" cy="180" r="118"/></clipPath></defs>
 </svg>
