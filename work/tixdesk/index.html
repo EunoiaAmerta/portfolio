@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TixDesk — help desk ticketing platform — Graha</title>
+<meta name="description" content="API and data design, product ownership, and Playwright/Maestro automation for a help desk platform released on Google Play.">
+<meta name="theme-color" content="#0c0907">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090a'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' fill='%23d8bd8e' text-anchor='middle'%3EG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0907;--surface:#15110c;--line:rgba(224,170,96,.15);--line-strong:rgba(224,170,96,.3);--text:#f4e9d8;--muted:#c0ac8f;--accent:#e0a458;--accent-ink:#1a1208;--serif:"Instrument Serif","Iowan Old Style",Georgia,serif;--sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;background-image:radial-gradient(1100px 640px at 80% -12%,rgba(224,164,92,.14),transparent 60%),radial-gradient(800px 560px at -10% 20%,rgba(170,80,35,.07),transparent 58%),linear-gradient(180deg,#0f0b07,#0c0907 46%,#090706)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E"),repeating-linear-gradient(0deg,rgba(255,255,255,.028) 0 1px,transparent 1px 3px)}
+main,header,footer{position:relative;z-index:1}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+.wrap{max-width:920px;margin:0 auto;padding:0 26px}
+header.nav{border-bottom:1px solid var(--line);background:rgba(7,7,8,.72);backdrop-filter:blur(14px);position:sticky;top:0;z-index:10}
+header.nav .wrap{max-width:1080px;display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font-family:var(--serif);font-size:22px;color:var(--text)}
+.brand span{color:var(--accent)}
+.back{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line-strong);padding:8px 14px;border-radius:999px}
+.back:hover{color:var(--accent);border-color:var(--accent);text-decoration:none}
+.label{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:600;font-family:var(--mono)}
+.label.accent{color:var(--accent)}
+.hero{padding:96px 0 40px}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,6.4vw,72px);line-height:1.02;letter-spacing:-.02em;margin:14px 0 18px}
+.hero .lede{font-size:clamp(17px,2vw,20px);color:var(--text);max-width:52ch}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:36px}
+.meta div{background:var(--bg);padding:16px 18px 16px 0}
+.meta dt{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+.meta dd{margin:0;font-size:13.5px;color:var(--muted)}
+section{padding:64px 0;border-top:0}
+section + section .wrap{border-top:1px solid var(--line);padding-top:56px}
+section:first-of-type{border-top:0}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.4vw,38px);line-height:1.05;margin:12px 0 16px}
+p{color:var(--muted);max-width:70ch}
+p b,li b{color:var(--text);font-weight:600}
+ul{color:var(--muted);max-width:70ch;padding-left:18px}
+li{margin:8px 0}
+li::marker{color:var(--accent)}
+.pull{display:flex;align-items:baseline;gap:18px;padding:20px 0;margin:8px 0 4px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pull b{font-family:var(--serif);font-weight:400;font-size:clamp(42px,6vw,64px);line-height:.95;color:var(--accent);letter-spacing:-.01em}
+.pull span{font-size:13px;color:var(--muted);max-width:24ch}
+figure{margin:26px 0 0;border:1px solid var(--line-strong);border-radius:14px;overflow:hidden;background:var(--surface);box-shadow:0 30px 70px -40px rgba(0,0,0,.95)}
+figure img{display:block;width:100%;height:auto}
+figcaption{padding:10px 14px;border-top:1px solid var(--line);font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:#d3c1a6}
+.phonefig{max-width:420px;margin:28px auto 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.two figure{margin:0}
+.callout{border-left:2px solid var(--accent);padding:4px 0 4px 20px;margin:22px 0;color:var(--text);font-family:var(--serif);font-size:22px;line-height:1.35;max-width:52ch}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;border:1px solid var(--line-strong);font-size:13.5px;font-weight:600;color:var(--text);background:rgba(255,255,255,.02)}
+.btn:hover{border-color:var(--accent);text-decoration:none;background:rgba(224,170,96,.07)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.next{display:flex;justify-content:space-between;gap:16px;padding:34px 0;border-top:1px solid var(--line);font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+footer{border-top:1px solid var(--line);padding:26px 0 56px;color:var(--muted);font-size:12.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:760px){.meta{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
+@media print{body{background:#fff;color:#111}body::after{display:none}header.nav,.next{display:none}section,figure{border-color:#ccc}figure{box-shadow:none}a{color:#111}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../index.html">Graha<span>.</span></a>
+    <a class="back" href="../../index.html#work">← Back to work</a>
+  </div>
+</header>
+<main>
+
+  <div class="wrap">
+    <div class="hero">
+      <p class="label accent">Case study · Platform · QA</p>
+      <h1>TixDesk — help desk ticketing platform</h1>
+      <p class="lede">A ticketing platform with three roles, an API I designed, and a test suite that could run in CI before anything shipped.</p>
+      <dl class="meta">
+        <div><dt>Role</dt><dd>Software Developer — Product Owner &amp; QA</dd></div>
+        <div><dt>Team</dt><dd>Product-based learning, PENS</dd></div>
+        <div><dt>Stack</dt><dd>ASP.NET Core · PostgreSQL · Flutter · Playwright · Maestro</dd></div>
+        <div><dt>Status</dt><dd>Released on Google Play</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <p class="label">01 — Context</p>
+      <h2>The problem</h2>
+      <p>A help desk has three audiences with different permissions: Admin, Agent, and End User. Each ticket moves through states, and every move has rules — who may resolve, who may reopen, what a closed ticket still accepts. If the API does not encode those rules, the Android client and the web admin will encode them differently, and the differences become bugs.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="label">02 — Contribution</p>
+      <h2>What I owned</h2>
+      <ul>
+        <li><b>API and data design:</b> REST endpoints, relational schema, and state-machine flows across <b>3 roles</b>.</li>
+        <li><b>Product Owner:</b> translating stakeholder requirements into sprint priorities and written specifications the team built against.</li>
+        <li><b>API automation:</b> a Playwright suite against the real ASP.NET Core + PostgreSQL backend, including negative cases and rate-limit responses (HTTP 429), wired for CI.</li>
+        <li><b>Mobile automation:</b> Maestro flows on a physical Android device — <b>22 flows</b>, including 4 negative flows, with JUnit and Markdown reports in a two-job pipeline.</li>
+        <li><b>Release verification:</b> <b>78 test cases</b> across REST API, web admin, Android and end-to-end flows; <b>13 defects</b> logged; <b>87.84%</b> pass rate before release.</li>
+      </ul>
+      <div class="two">
+        <figure><img src="../../assets/tixdesk-dashboard.jpg" alt="TixDesk ticket dashboard with SLA summary cards"><figcaption>Ticket dashboard — SLA buckets and recent tickets</figcaption></figure>
+        <figure><img src="../../assets/tixdesk-detail.jpg" alt="TixDesk ticket detail showing an SLA clock held during office closure"><figcaption>Ticket detail — SLA clock held outside office hours</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="label">03 — Decisions</p>
+      <h2>Three choices worth naming</h2>
+      <p><b>Write the state machine before the UI.</b> Drawing the states and allowed transitions on paper made the endpoint list fall out almost mechanically: one endpoint per transition, one guard per rule. It also gave QA a checklist that did not depend on reading code.</p>
+      <p><b>Test the real backend, not mocks.</b> Playwright runs against ASP.NET Core and PostgreSQL, so a schema mismatch or a wrong status code fails the suite. Mocked tests would have passed while the release was broken.</p>
+      <p><b>Test negative paths as first-class cases.</b> Rate limits (HTTP 429) and invalid transitions are exactly the paths that only appear under load or misuse. They got their own suites rather than being squeezed into a happy-path script.</p>
+      <div class="callout">A 87.84% pass rate is only useful if the failing 12% is known, written down, and triaged — otherwise it is just a number.</div>
+      <p>Each of the 13 defects was logged with a reproduction path, which is how the pass rate became a decision tool for release rather than a score to chase.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="label">04 — Result</p>
+      <h2>What shipped</h2>
+      <div class="pull"><b>78</b><span>test cases verified before release, 87.84% pass rate</span></div>
+      <div class="pull"><b>22</b><span>automated mobile flows running in a two-job CI pipeline</span></div>
+      <p>The app is on Google Play. Both automation suites are public, so the work can be inspected rather than taken on trust.</p>
+      <div class="links">
+        <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.tixdesk.app" target="_blank" rel="noopener">Google Play ↗</a>
+        <a class="btn" href="https://github.com/EunoiaAmerta/tixdesk-qa-automation" target="_blank" rel="noopener">API automation suite ↗</a>
+        <a class="btn" href="https://github.com/EunoiaAmerta/tixdesk-qa-mobile" target="_blank" rel="noopener">Mobile flow suite ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="label">05 — Next</p>
+      <h2>What I would do next</h2>
+      <ul>
+        <li>Contract tests between client and API so a breaking response change fails the build instead of the crowd.</li>
+        <li>Load profile for the 429 path: the rate limiter is tested, but not its behaviour at sustained pressure from many clients.</li>
+        <li>Accessibility checks on the Android flows — currently outside the 22 flows.</li>
+      </ul>
+      <div class="next">
+        <a href="../simbolo/">← Previous: Simbolo</a>
+        <a href="../../index.html#work">All work</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simbolo — on-device SIBI translator — Graha</title>
+<meta name="description" content="On-device Android fingerspelling translator: MediaPipe landmarks, TFLite classifier, hot-swappable model package, 98.95% accuracy.">
+<meta name="theme-color" content="#0c0907">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090a'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' fill='%23d8bd8e' text-anchor='middle'%3EG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0907;--surface:#15110c;--line:rgba(224,170,96,.15);--line-strong:rgba(224,170,96,.3);--text:#f4e9d8;--muted:#c0ac8f;--accent:#e0a458;--accent-ink:#1a1208;--serif:"Instrument Serif","Iowan Old Style",Georgia,serif;--sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;background-image:radial-gradient(1100px 640px at 80% -12%,rgba(224,164,92,.14),transparent 60%),radial-gradient(800px 560px at -10% 20%,rgba(170,80,35,.07),transparent 58%),linear-gradient(180deg,#0f0b07,#0c0907 46%,#090706)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E"),repeating-linear-gradient(0deg,rgba(255,255,255,.028) 0 1px,transparent 1px 3px)}
+main,header,footer{position:relative;z-index:1}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+.wrap{max-width:920px;margin:0 auto;padding:0 26px}
+header.nav{border-bottom:1px solid var(--line);background:rgba(7,7,8,.72);backdrop-filter:blur(14px);position:sticky;top:0;z-index:10}
+header.nav .wrap{max-width:1080px;display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font-family:var(--serif);font-size:22px;color:var(--text)}
+.brand span{color:var(--accent)}
+.back{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line-strong);padding:8px 14px;border-radius:999px}
+.back:hover{color:var(--accent);border-color:var(--accent);text-decoration:none}
+.label{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:600;font-family:var(--mono)}
+.label.accent{color:var(--accent)}
+.hero{padding:96px 0 40px}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,6.4vw,72px);line-height:1.02;letter-spacing:-.02em;margin:14px 0 18px}
+.hero .lede{font-size:clamp(17px,2vw,20px);color:var(--text);max-width:52ch}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:36px}
+.meta div{background:var(--bg);padding:16px 18px 16px 0}
+.meta dt{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+.meta dd{margin:0;font-size:13.5px;color:var(--muted)}
+section{padding:64px 0;border-top:0}
+section + section .wrap{border-top:1px solid var(--line);padding-top:56px}
+section:first-of-type{border-top:0}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.4vw,38px);line-height:1.05;margin:12px 0 16px}
+p{color:var(--muted);max-width:70ch}
+p b,li b{color:var(--text);font-weight:600}
+ul{color:var(--muted);max-width:70ch;padding-left:18px}
+li{margin:8px 0}
+li::marker{color:var(--accent)}
+.pull{display:flex;align-items:baseline;gap:18px;padding:20px 0;margin:8px 0 4px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pull b{font-family:var(--serif);font-weight:400;font-size:clamp(42px,6vw,64px);line-height:.95;color:var(--accent);letter-spacing:-.01em}
+.pull span{font-size:13px;color:var(--muted);max-width:24ch}
+figure{margin:26px 0 0;border:1px solid var(--line-strong);border-radius:14px;overflow:hidden;background:var(--surface);box-shadow:0 30px 70px -40px rgba(0,0,0,.95)}
+figure img{display:block;width:100%;height:auto}
+figcaption{padding:10px 14px;border-top:1px solid var(--line);font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:#d3c1a6}
+.phonefig{max-width:420px;margin:28px auto 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.two figure{margin:0}
+.callout{border-left:2px solid var(--accent);padding:4px 0 4px 20px;margin:22px 0;color:var(--text);font-family:var(--serif);font-size:22px;line-height:1.35;max-width:52ch}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;border:1px solid var(--line-strong);font-size:13.5px;font-weight:600;color:var(--text);background:rgba(255,255,255,.02)}
+.btn:hover{border-color:var(--accent);text-decoration:none;background:rgba(224,170,96,.07)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.next{display:flex;justify-content:space-between;gap:16px;padding:34px 0;border-top:1px solid var(--line);font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+footer{border-top:1px solid var(--line);padding:26px 0 56px;color:var(--muted);font-size:12.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:760px){.meta{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
+@media print{body{background:#fff;color:#111}body::after{display:none}header.nav,.next{display:none}section,figure{border-color:#ccc}figure{box-shadow:none}a{color:#111}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../index.html">Graha<span>.</span></a>
+    <a class="back" href="../../index.html#work">← Back to work</a>
+  </div>
+</header>
+<main>
+
+  <div class="wrap">
+    <div class="hero">
+      <p class="label accent">Case study · Android · Machine learning</p>
+      <h1>Simbolo — on-device SIBI fingerspelling translator</h1>
+      <p class="lede">An Android app that reads Indonesian Sign Language fingerspelling from the camera and turns it into text, without leaving the device.</p>
+      <dl class="meta">
+        <div><dt>Role</dt><dd>Solo developer — Android, model, tests</dd></div>
+        <div><dt>Timeline</dt><dd>Dec 2026</dd></div>
+        <div><dt>Stack</dt><dd>Kotlin · Jetpack Compose · CameraX · MediaPipe · TFLite</dd></div>
+        <div><dt>Status</dt><dd>Prototype, APK in Google Drive</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <p class="label">01 — Context</p>
+      <h2>The problem</h2>
+      <p>SIBI (Sistem Isyarat Bahasa Indonesia) is fingerspelled letter by letter. A learner who cannot read a hand shape quickly has no way to check a spelling. Existing recognisers are cloud services: they need a connection, they send camera frames to a server, and they add a round trip before the user sees an answer.</p>
+      <p>I wanted a translator that runs entirely on the phone: camera frame in, letter out, nothing uploaded.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="label">02 — Build</p>
+      <h2>What I built</h2>
+      <ul>
+        <li><b>Capture:</b> CameraX preview feeding a MediaPipe HandLandmarker, tracking up to two hands with 21 landmarks each.</li>
+        <li><b>Classify:</b> a TFLite classifier over the landmark vectors for <b>24 static letters</b>, running on-device.</li>
+        <li><b>Read:</b> a confidence ring per prediction, a hold requirement before a letter is accepted, and a spelling bar with delete, space, clear and copy.</li>
+        <li><b>Swap models without a rebuild:</b> the model package is imported as a zip, validated with sha256 and a <i>feature_version</i>, so a retrained model ships without a new APK.</li>
+      </ul>
+      <figure class="phonefig"><img src="../../assets/simbolo.jpg" alt="Simbolo recognising the letter I at 99% confidence and spelling HAI"><figcaption>Recognition view — letter I at 99% confidence, result “HAI”</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="label">03 — Decisions</p>
+      <h2>Three choices worth naming</h2>
+      <p><b>Landmarks instead of pixels.</b> Classifying raw frames would have needed a much larger model and would have been sensitive to lighting and background. Landmark vectors are small, fast, and keep the model in the low hundreds of kilobytes.</p>
+      <p><b>Package the model, not the app.</b> Retraining now means exporting a zip with a manifest, hashing it, and importing on the device. The feature version check refuses a package trained on a different landmark layout instead of failing silently at runtime.</p>
+      <div class="callout">If a model can be replaced without a release, a mistake in the model stops being a release-blocking event.</div>
+      <p><b>Parity tests between Python and Kotlin.</b> Preprocessing here is arithmetic on floats; if Python and Kotlin disagree by half a pixel, accuracy drops and nobody knows why. A parity test runs the same fixture through both and compares outputs.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="label">04 — Result</p>
+      <h2>What the numbers did</h2>
+      <div class="pull"><b>98.95%</b><span>test accuracy, up from 93.49% after retraining</span></div>
+      <div class="pull"><b>61% → 99.9%</b><span>accuracy for the letter C after fixing the front-camera rotation defect</span></div>
+      <p>The front camera produced mirrored, rotated landmarks, so the classifier saw letters it had never been trained on. Fixing the rotation pipeline moved the worst class from 61% to 99.9%. The fix is covered by parity tests so it cannot regress quietly.</p>
+      <div class="links">
+        <a class="btn primary" href="https://drive.google.com/drive/folders/1Tgr1fGqQCODi6X6PCfy0AuenupySmReL" target="_blank" rel="noopener">APK &amp; assets (Google Drive) ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="label">05 — Next</p>
+      <h2>What I would do next</h2>
+      <ul>
+        <li>Dynamic signs — motion, not just static hand shapes — which needs a sequence model, not a per-frame classifier.</li>
+        <li>More data per letter from many hands and skin tones; the 24-letter set is small enough that a single biased dataset hides the problem until it is deployed.</li>
+        <li>Signed-language grammar: fingerspelling is only a fallback in real conversation.</li>
+      </ul>
+      <div class="next">
+        <a href="../../index.html#work">← All work</a>
+        <a href="../tixdesk/">Next case study: TixDesk →</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>
