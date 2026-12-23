@@ -63,6 +63,7 @@
   .wrap{max-width:var(--max);margin:0 auto;padding:0 26px}
   .label{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:600}
   .label.accent{color:var(--accent)}
+  .label .idx{color:var(--accent);font-family:var(--mono);font-size:10px;letter-spacing:.08em;margin-right:9px;opacity:.8}
 
   /* nav */
   header.nav{position:sticky;top:0;z-index:10;background:rgba(7,7,8,.72);backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid var(--line)}
@@ -71,7 +72,12 @@
   .brand span{color:var(--accent)}
   nav.links{display:flex;gap:26px}
   nav.links a{color:var(--muted);font-size:13.5px;letter-spacing:.01em}
+  nav.links a{display:inline-flex;align-items:baseline;gap:8px}
   nav.links a:hover{color:var(--text);text-decoration:none}
+  nav.links .n{font-family:var(--mono);font-size:10px;letter-spacing:.04em;color:var(--accent);opacity:.55}
+  nav.links a.is-active{color:var(--text)}
+  nav.links a.is-active .n{opacity:1}
+  nav.links a.is-active::after{content:"";display:block}
   @media(max-width:680px){nav.links{display:none}}
 
   /* hero */
@@ -195,10 +201,10 @@
   <div class="wrap">
     <a class="brand" href="#top">Graha<span>.</span></a>
     <nav class="links">
-      <a href="#work">Work</a>
-      <a href="#experience">Experience</a>
-      <a href="#skills">Skills</a>
-      <a href="#contact">Contact</a>
+      <a href="#work"><span class="n">01</span>Work</a>
+      <a href="#experience"><span class="n">02</span>Experience</a>
+      <a href="#skills"><span class="n">03</span>Skills</a>
+      <a href="#contact"><span class="n">04</span>Contact</a>
     </nav>
   </div>
 </header>
@@ -242,7 +248,7 @@
   <section id="work">
     <div class="wrap">
       <div class="sec-head">
-        <p class="label">Selected Work</p>
+        <p class="label"><span class="idx">01</span>Selected Work</p>
         <h2>Projects</h2>
       </div>
 
@@ -344,7 +350,7 @@
   <section id="experience">
     <div class="wrap">
       <div class="sec-head">
-        <p class="label">Experience</p>
+        <p class="label"><span class="idx">02</span>Experience</p>
         <h2>Where I've worked</h2>
       </div>
       <div class="exp">
@@ -362,7 +368,7 @@
   <section id="skills">
     <div class="wrap">
       <div class="sec-head">
-        <p class="label">Toolkit</p>
+        <p class="label"><span class="idx">03</span>Toolkit</p>
         <h2>Skills</h2>
       </div>
       <div class="skills">
@@ -389,7 +395,7 @@
   <section>
     <div class="wrap">
       <div class="sec-head">
-        <p class="label">Education &amp; Honors</p>
+        <p class="label"><span class="idx">05</span>Education &amp; Honors</p>
         <h2>Background</h2>
       </div>
       <div class="edu">
@@ -407,7 +413,7 @@
 
   <section id="contact" class="contact">
     <div class="wrap">
-      <p class="label accent">Contact</p>
+      <p class="label accent"><span class="idx">04</span>Contact</p>
       <h2>Looking for an intern who ships.</h2>
       <p>I'm open to software development internships starting December 2026 — backend, web, mobile, or QA automation. WhatsApp is the fastest way to reach me.</p>
       <div class="cta">
@@ -431,5 +437,25 @@
   </div>
 </main>
 
+<script>
+  (function () {
+    var links = Array.prototype.slice.call(document.querySelectorAll('nav.links a'));
+    var map = {};
+    links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+    if (!('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (a) { a.classList.remove('is-active'); a.removeAttribute('aria-current'); });
+        var a = map[e.target.id];
+        if (a) { a.classList.add('is-active'); a.setAttribute('aria-current', 'true'); }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+    Object.keys(map).forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) io.observe(el);
+    });
+  })();
+</script>
 </body>
 </html>
