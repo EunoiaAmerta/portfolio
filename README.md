@@ -29,12 +29,9 @@ Sections: hero → metrics → projects (Simbolo, SparkPens, SIGMA, TixDesk) →
 
 WhatsApp is the primary channel: https://wa.me/6282224124552
 
-## Themes
+## Theme
 
-Two themes, switchable from the pill in the nav (persisted in `localStorage`), or via query string:
-
-- **Noir** (default) — neutral black, champagne accent.
-- **Dune** — warm umber/sand palette, amber accent. Open `/?theme=dune` to jump straight to it.
+One theme: warm black (`#0c0907`), cream text (`#f4e9d8`), a single amber accent (`#e0a458`), serif display (Instrument Serif) + Inter body. The earlier Noir and Dune variants live in git history (commits up to `f3c2b73`).
 
 ## Run locally
 

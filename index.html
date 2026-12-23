@@ -14,67 +14,33 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#070708;
-    --surface:#0f1013;
-    --surface-2:#14161a;
-    --line:rgba(255,255,255,.08);
-    --line-strong:rgba(255,255,255,.16);
-    --text:#f3f4f6;
-    --muted:#9aa1ac;
-    --accent:#d8bd8e;
-    --accent-ink:#191307;
-    --glow-a:rgba(216,189,142,.13);
-    --glow-b:rgba(120,150,220,.09);
-    --frame-top:#191b20;
-    --frame-bottom:#111317;
-    --frame-url:#0c0e11;
-    --frame-url-ink:#868d98;
-    --frame-bg-a:rgba(216,189,142,.12);
-    --frame-bg-b:#121418;
-    --frame-bg-c:#0b0c0f;
-    --bezel-a:#33373f;
-    --bezel-b:#101216;
-    --bezel-c:#2a2e35;
-    --tag-ink:#c3c9d2;
+    --bg:#0c0907;
+    --surface:#15110c;
+    --surface-2:#1b140d;
+    --line:rgba(224,170,96,.15);
+    --line-strong:rgba(224,170,96,.32);
+    --text:#f4e9d8;
+    --muted:#c0ac8f;
+    --accent:#e0a458;
+    --accent-ink:#1a1208;
+    --glow-a:rgba(224,164,92,.14);
+    --glow-b:rgba(170,80,35,.07);
+    --frame-top:#221810;
+    --frame-bottom:#150f0a;
+    --frame-url:#120c08;
+    --frame-url-ink:#b7a58c;
+    --frame-bg-a:rgba(224,170,96,.12);
+    --frame-bg-b:#191310;
+    --frame-bg-c:#0f0b08;
+    --bezel-a:#4a3826;
+    --bezel-b:#17110b;
+    --bezel-c:#39291a;
+    --tag-ink:#e0d2b8;
     --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
     --sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     --serif:"Instrument Serif","Iowan Old Style",Georgia,"Times New Roman",serif;
     --max:1080px;
   }
-  html[data-theme="dune"]{
-    --bg:#150e08;
-    --surface:#1d140c;
-    --surface-2:#251a10;
-    --line:rgba(232,186,120,.18);
-    --line-strong:rgba(232,186,120,.32);
-    --text:#f7ecd9;
-    --muted:#c3ad8e;
-    --accent:#e8a558;
-    --accent-ink:#1b1107;
-    --glow-a:rgba(230,163,84,.22);
-    --glow-b:rgba(170,80,35,.16);
-    --frame-top:#2b1d11;
-    --frame-bottom:#1b1109;
-    --frame-url:#150d07;
-    --frame-url-ink:#c2aa86;
-    --frame-bg-a:rgba(227,165,92,.16);
-    --frame-bg-b:#1c1209;
-    --frame-bg-c:#120c07;
-    --bezel-a:#5a4128;
-    --bezel-b:#1a1109;
-    --bezel-c:#45301c;
-    --tag-ink:#e6d4b6;
-  }
-  html[data-theme="dune"] body{
-    background-image:
-      radial-gradient(1250px 780px at 80% -12%, var(--glow-a), transparent 60%),
-      radial-gradient(900px 700px at -12% 6%, var(--glow-b), transparent 58%),
-      linear-gradient(180deg,#1d130a 0%,#150e08 42%,#100a06 100%);
-  }
-  html[data-theme="dune"] .hero{position:relative}
-  html[data-theme="dune"] .hero h1 em{color:var(--accent)}
-  html[data-theme="dune"] .btn.primary:hover{background:#f0b670;border-color:#f0b670}
-  html[data-theme="dune"] .grain{opacity:.8}
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
@@ -82,8 +48,9 @@
     font-family:var(--sans);font-size:16px;line-height:1.62;
     -webkit-font-smoothing:antialiased;
     background-image:
-      radial-gradient(1100px 620px at 82% -10%, var(--glow-a), transparent 62%),
-      radial-gradient(900px 600px at -10% 30%, var(--glow-b), transparent 60%);
+      radial-gradient(1150px 700px at 80% -12%, var(--glow-a), transparent 60%),
+      radial-gradient(900px 640px at -10% 22%, var(--glow-b), transparent 58%),
+      linear-gradient(180deg,#0f0b07 0%,#0c0907 46%,#090706 100%);
     background-repeat:no-repeat;
   }
   body::after{
@@ -102,16 +69,10 @@
   header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
   .brand{font-family:var(--serif);font-size:22px;letter-spacing:.01em;color:var(--text)}
   .brand span{color:var(--accent)}
-  .nav-right{display:flex;align-items:center;gap:24px}
-  .theme-switch{display:flex;padding:3px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.02)}
-  .theme-switch button{appearance:none;border:0;background:transparent;color:var(--muted);font-family:var(--sans);font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:6px 13px;border-radius:999px;cursor:pointer;transition:background .18s ease,color .18s ease}
-  .theme-switch button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
-  .theme-switch button:hover{color:var(--text)}
-  .theme-switch button[aria-pressed="true"]:hover{color:var(--accent-ink)}
   nav.links{display:flex;gap:26px}
   nav.links a{color:var(--muted);font-size:13.5px;letter-spacing:.01em}
   nav.links a:hover{color:var(--text);text-decoration:none}
-  @media(max-width:680px){nav.links{display:none}.nav-right{gap:0}}
+  @media(max-width:680px){nav.links{display:none}}
 
   /* hero */
   .hero{padding:120px 0 78px}
@@ -123,7 +84,7 @@
   .btn{display:inline-flex;align-items:center;gap:9px;padding:12px 20px;border-radius:999px;border:1px solid var(--line-strong);font-size:13.5px;font-weight:600;letter-spacing:.01em;color:var(--text);background:rgba(255,255,255,.02);transition:border-color .18s ease,background .18s ease,transform .18s ease}
   .btn:hover{border-color:rgba(216,189,142,.45);background:rgba(216,189,142,.07);text-decoration:none;transform:translateY(-1px)}
   .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-  .btn.primary:hover{background:#e5cda4;border-color:#e5cda4}
+  .btn.primary:hover{background:#eab066;border-color:#eab066}
   .btn svg{width:15px;height:15px;flex:0 0 auto}
   .meta-row{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:34px;font-size:12.5px;color:var(--muted);font-family:var(--mono);letter-spacing:.02em}
   .dot{width:6px;height:6px;border-radius:50%;background:#7fd39a;display:inline-block;margin-right:8px;vertical-align:middle;box-shadow:0 0 0 3px rgba(127,211,154,.14)}
@@ -174,7 +135,7 @@
   .browser .bar i:nth-child(2){background:#e2b04a}
   .browser .bar i:nth-child(3){background:#63c26b}
   .browser .bar .url{flex:1;margin-left:8px;height:20px;border-radius:6px;background:var(--frame-url);border:1px solid var(--line);font-family:var(--mono);font-size:10px;color:var(--frame-url-ink);display:flex;align-items:center;padding:0 9px;letter-spacing:.02em;overflow:hidden;white-space:nowrap}
-  .browser img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left}
+  .browser img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left;filter:saturate(.92)}
 
   .phones{border:1px solid var(--line-strong);border-radius:16px;padding:26px 22px;display:flex;align-items:center;justify-content:center;gap:18px;
     background:radial-gradient(520px 300px at 50% 0%,var(--frame-bg-a),transparent 70%),linear-gradient(180deg,var(--frame-bg-b),var(--frame-bg-c));
@@ -233,18 +194,12 @@
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="#top">Graha<span>.</span></a>
-    <div class="nav-right">
-      <nav class="links">
-        <a href="#work">Work</a>
-        <a href="#experience">Experience</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <div class="theme-switch" role="group" aria-label="Theme">
-        <button type="button" data-set-theme="noir" aria-pressed="true">Noir</button>
-        <button type="button" data-set-theme="dune" aria-pressed="false">Dune</button>
-      </div>
-    </div>
+    <nav class="links">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </div>
 </header>
 
@@ -476,29 +431,5 @@
   </div>
 </main>
 
-<script>
-  (function () {
-    var root = document.documentElement;
-    var buttons = document.querySelectorAll('[data-set-theme]');
-    function apply(theme) {
-      var t = theme === 'dune' ? 'dune' : 'noir';
-      if (t === 'dune') root.setAttribute('data-theme', 'dune');
-      else root.removeAttribute('data-theme');
-      buttons.forEach(function (b) {
-        b.setAttribute('aria-pressed', String(b.dataset.setTheme === t));
-      });
-    }
-    var saved = null;
-    try { saved = localStorage.getItem('theme'); } catch (e) {}
-    var qs = new URLSearchParams(location.search).get('theme');
-    apply(qs || saved || 'noir');
-    buttons.forEach(function (b) {
-      b.addEventListener('click', function () {
-        apply(b.dataset.setTheme);
-        try { localStorage.setItem('theme', b.dataset.setTheme); } catch (e) {}
-      });
-    });
-  })();
-</script>
 </body>
 </html>
