@@ -2,7 +2,7 @@
 
 Personal portfolio site for a software developer internship application. Static, single page, no build step.
 
-**Live:** https://eunoiamerta.github.io/portfolio/ *(enable GitHub Pages: Settings → Pages → Deploy from branch `main` → `/` root)*
+**Live:** https://eunoiaamerta.github.io/portfolio/
 
 ![Preview](docs/preview.png)
 
