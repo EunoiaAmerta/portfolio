@@ -38,6 +38,16 @@ WhatsApp is the primary channel: https://wa.me/6282224124552
 - Skills are an editorial index: name + dotted leader + the project it was used in (blank when it appears only on the CV).
 - Hero name animates letter by letter; footer has `Let's talk.` CTA, last-updated and back-to-top.
 
+## v6 additions
+
+- **Index overlay** — `Index` button in the nav opens a full-screen list (01–05, including CV); closes on Esc, backdrop click or link.
+- **Ivory section** — the Education block flips to paper `#e3dcc6` with dark ink for light/dark rhythm.
+- **Sigil** — 12-point SVG crest behind the hero, same shape used for the touch icon.
+- **Dot-matrix + scanline** — fixed dot grid over the page, scanlines folded into the grain layer.
+- **Status bar** — fixed bottom strip with a scroll progress fill and `Scroll 000%`.
+- **Tech polish** — OG/Twitter card (`assets/og.png`), apple-touch icon, `manifest.webmanifest`, styled `404.html`, print stylesheet, custom scrollbar, `::selection`.
+- **Case studies** — `work/simbolo/` and `work/tixdesk/` with context, decisions, pull metrics and next steps; linked from the project cards.
+
 ## Theme
 
 One theme: warm black (`#0c0907`), cream text (`#f4e9d8`), a single amber accent (`#e0a458`), serif display (Instrument Serif) + Inter body. The earlier Noir and Dune variants live in git history (commits up to `f3c2b73`).
