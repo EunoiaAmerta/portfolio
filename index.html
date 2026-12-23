@@ -80,6 +80,28 @@
   nav.links a.is-active::after{content:"";display:block}
   @media(max-width:680px){nav.links{display:none}}
 
+
+  /* index overlay */
+  .nav-right{display:flex;align-items:center;gap:22px}
+  .index-btn{appearance:none;border:1px solid var(--line-strong);background:transparent;color:var(--text);font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;padding:8px 14px;border-radius:999px;cursor:pointer;transition:border-color .18s ease,background .18s ease,color .18s ease}
+  .index-btn:hover{border-color:var(--accent);color:var(--accent);background:rgba(224,170,96,.06)}
+  .overlay{position:fixed;inset:0;z-index:60;background:#080706;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .28s ease,visibility .28s ease}
+  .overlay.open{opacity:1;visibility:visible}
+  .overlay-inner{width:min(1080px,100% - 52px);max-height:100vh;display:flex;flex-direction:column;gap:22px;padding:28px 0}
+  .overlay-top{display:flex;align-items:center;justify-content:space-between}
+  .overlay-close{appearance:none;border:1px solid var(--line-strong);background:transparent;color:var(--muted);font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;padding:8px 14px;border-radius:999px;cursor:pointer}
+  .overlay-close:hover{border-color:var(--accent);color:var(--accent)}
+  .overlay-list{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+  .overlay-list a{display:flex;align-items:center;gap:22px;padding:16px 6px;border-bottom:1px solid var(--line);color:var(--muted);transition:color .16s ease,padding-left .16s ease}
+  .overlay-list a:hover,.overlay-list a:focus-visible{color:var(--text);text-decoration:none;padding-left:16px}
+  .overlay-list a::after{content:"→";margin-left:auto;font-family:var(--mono);font-size:16px;color:var(--accent);opacity:0;transform:translateX(-10px);transition:opacity .18s ease,transform .18s ease}
+  .overlay-list a:hover::after,.overlay-list a:focus-visible::after{opacity:1;transform:none}
+  .overlay-list .on{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--accent);min-width:26px}
+  .overlay-list .ot{font-family:var(--serif);font-size:clamp(30px,5.2vw,58px);line-height:1}
+  .overlay-foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:18px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:#b09d84}
+  body.lock{overflow:hidden}
+  @media(max-width:680px){.nav-right{gap:0}.index-btn{padding:7px 12px}}
+
   /* hero */
   .hero{padding:120px 0 78px}
   .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(64px,11vw,132px);line-height:.95;letter-spacing:-.02em;margin:18px 0 0}
@@ -238,12 +260,15 @@
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="#top">Graha<span>.</span></a>
-    <nav class="links">
-      <a href="#work"><span class="n">01</span>Work</a>
-      <a href="#experience"><span class="n">02</span>Experience</a>
-      <a href="#skills"><span class="n">03</span>Skills</a>
-      <a href="#contact"><span class="n">04</span>Contact</a>
-    </nav>
+    <div class="nav-right">
+      <nav class="links">
+        <a href="#work"><span class="n">01</span>Work</a>
+        <a href="#experience"><span class="n">02</span>Experience</a>
+        <a href="#skills"><span class="n">03</span>Skills</a>
+        <a href="#contact"><span class="n">04</span>Contact</a>
+      </nav>
+      <button class="index-btn" id="indexOpen" aria-haspopup="dialog" aria-controls="indexOverlay">Index</button>
+    </div>
   </div>
 </header>
 
@@ -549,6 +574,26 @@
   })();
 </script>
 
+<div class="overlay" id="indexOverlay" role="dialog" aria-modal="true" aria-label="Site index" hidden>
+  <div class="overlay-inner">
+    <div class="overlay-top">
+      <span class="label accent">Index</span>
+      <button class="overlay-close" id="indexClose" aria-label="Close index">Close</button>
+    </div>
+    <nav class="overlay-list">
+      <a href="#work"><span class="on">01</span><span class="ot">Work</span></a>
+      <a href="#experience"><span class="on">02</span><span class="ot">Experience</span></a>
+      <a href="#skills"><span class="on">03</span><span class="ot">Skills</span></a>
+      <a href="#contact"><span class="on">04</span><span class="ot">Contact</span></a>
+      <a href="assets/Anugrah_Tri_Putra_Software_Developer.pdf" download><span class="on">05</span><span class="ot">Download CV</span></a>
+    </nav>
+    <div class="overlay-foot">
+      <span>esc: close</span>
+      <span>WhatsApp · +62 822-2412-4552</span>
+    </div>
+  </div>
+</div>
+
 <script>
   (function () {
     var h1 = document.querySelector('.hero h1');
@@ -573,6 +618,38 @@
     });
     h1.textContent = '';
     h1.appendChild(frag);
+  })();
+</script>
+
+<script>
+  (function () {
+    var overlay = document.getElementById('indexOverlay');
+    var openBtn = document.getElementById('indexOpen');
+    var closeBtn = document.getElementById('indexClose');
+    if (!overlay || !openBtn) return;
+    function open() {
+      overlay.hidden = false;
+      requestAnimationFrame(function () { overlay.classList.add('open'); });
+      document.body.classList.add('lock');
+      openBtn.setAttribute('aria-expanded', 'true');
+      if (closeBtn) closeBtn.focus();
+    }
+    function close() {
+      overlay.classList.remove('open');
+      document.body.classList.remove('lock');
+      openBtn.setAttribute('aria-expanded', 'false');
+      window.setTimeout(function () { overlay.hidden = true; }, 280);
+      openBtn.focus();
+    }
+    openBtn.addEventListener('click', open);
+    if (closeBtn) closeBtn.addEventListener('click', close);
+    overlay.addEventListener('click', function (e) {
+      if (e.target === overlay) close();
+      if (e.target.closest('a')) close();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !overlay.hidden) close();
+    });
   })();
 </script>
 </body>
