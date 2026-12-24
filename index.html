@@ -470,7 +470,7 @@
 <div class="boot" id="boot" aria-hidden="true">
   <div class="boot-top">
     <span>Graha / Portfolio</span>
-    <span>Boot 01</span>
+    <span>Boot 01 · <time id="bootClock">--:--</time> WIB</span>
   </div>
   <div class="boot-center">
     <svg class="sigil boot-sigil" viewBox="0 0 360 360" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -812,7 +812,7 @@
   <div class="wrap">
     <footer>
       <span class="fname">Graha</span>
-      <span class="mid">Surabaya, Indonesia · last updated December 2026</span>
+      <span class="mid">Surabaya, Indonesia · <time id="wibClock" datetime="">--:--</time> WIB · last updated December 2026</span>
       <a class="up" href="#top">Back to top ↑</a>
     </footer>
   </div>
@@ -1065,6 +1065,33 @@
         root.classList.remove('booting');
       }
     });
+  })();
+</script>
+<script>
+  (function () {
+    var els = [document.getElementById('wibClock'), document.getElementById('bootClock')];
+    if (!els[0] && !els[1]) return;
+    var fmt;
+    try {
+      fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', hour12: false });
+    } catch (e) {
+      fmt = { format: function () { return ''; } };
+    }
+    var now = new Date();
+    var iso = now.toISOString().slice(0, 10);
+    function tick() {
+      var d = new Date();
+      var parts = fmt.formatToParts ? fmt.formatToParts(d) : null;
+      var hh, mm;
+      if (parts) {
+        hh = parts.filter(function (x) { return x.type === 'hour'; })[0].value;
+        mm = parts.filter(function (x) { return x.type === 'minute'; })[0].value;
+      } else { hh = '--'; mm = '--'; }
+      var txt = (hh === '24' ? '00' : hh) + ':' + mm;
+      els.forEach(function (el) { if (el) { el.textContent = txt; if (el.tagName === 'TIME') el.setAttribute('datetime', iso + 'T' + hh + ':' + mm + '+07:00'); } });
+    }
+    tick();
+    setInterval(tick, 20000);
   })();
 </script>
 </body>
