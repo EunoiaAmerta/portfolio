@@ -207,7 +207,11 @@
   .boot-top{top:22px}
   .boot-bottom{bottom:24px}
   .boot-log{min-height:74px;margin-top:16px;text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);line-height:1.85}
-  .boot-log span{display:block;opacity:0;animation:logIn .3s ease forwards}
+  .boot-log span{display:block;opacity:.42;transition:opacity .25s ease}
+  .boot-log span.cur{opacity:1}
+  .boot-log span.old{opacity:.36}
+  .boot-log .cursor{display:inline-block;width:6px;height:11px;margin-left:3px;vertical-align:-1px;background:var(--accent);animation:blink 1s steps(2) infinite}
+  @keyframes blink{50%{opacity:0}}
   .boot-log span b{color:var(--accent);font-weight:500}
   @keyframes logIn{to{opacity:1}}
   .boot-pct{color:var(--accent);min-width:34px}
@@ -991,7 +995,8 @@
     if (spin) spin.insertAdjacentHTML('afterbegin', '<path class="l-trail" stroke-width="1.2" opacity=".16" d="M313.7 189.3A134 134 0 0 1 302.4 234.5"/><path class="l-trail l-trail-near" stroke-width="1.4" opacity=".34" d="M302.4 234.5A134 134 0 0 1 274.8 274.8"/>');
     if (heroSigil && sigil) {
       var hw = heroSigil.getBoundingClientRect().width;
-      if (hw > 0) sigil.style.width = hw + 'px';
+      var lim = Math.max(180, window.innerHeight - 190);
+      if (hw > 0) sigil.style.width = Math.min(hw, lim) + 'px';
     }
     var minDur = 1100, maxDur = 3200, start = performance.now(), done = false;
     var fontsReady = !document.fonts, loaded = document.readyState === 'complete';
@@ -1001,12 +1006,46 @@
     if (!loaded) window.addEventListener('load', function () { loaded = true; });
     var lines = [
       ['> boot sequence', 6],
-      ['> mounting <b>records</b>', 22],
-      ['> verifying <b>index</b> 01-04', 46],
-      ['> eclipse <b>aligned</b>', 68],
+      ['> mounting records', 22],
+      ['> verifying index 01-04', 46],
+      ['> eclipse aligned', 68],
       ['> ready', 97]
     ];
-    var nextLine = 0, p = 0;
+    var nextLine = 0, p = 0, lineQueue = [], typing = false;
+    function trimLog() {
+      if (!log) return;
+      var kids = Array.prototype.slice.call(log.children);
+      while (kids.length > 3) { var k = kids.shift(); if (k.parentNode) k.parentNode.removeChild(k); }
+      kids.forEach(function (el, idx) {
+        el.classList.toggle('old', idx < kids.length - 1);
+        el.classList.remove('cur');
+      });
+    }
+    function typeNext() {
+      if (typing || done || !lineQueue.length || !log) return;
+      typing = true;
+      var text = lineQueue.shift();
+      var span = document.createElement('span');
+      var txt = document.createElement('span');
+      var cur = document.createElement('i');
+      cur.className = 'cursor';
+      span.appendChild(txt); span.appendChild(cur);
+      log.appendChild(span);
+      trimLog();
+      span.classList.add('cur');
+      var i = 0;
+      var iv = setInterval(function () {
+        if (done) { clearInterval(iv); return; }
+        i++;
+        txt.textContent = text.slice(0, i);
+        if (i >= text.length) {
+          clearInterval(iv);
+          if (cur.parentNode) cur.parentNode.removeChild(cur);
+          typing = false;
+          typeNext();
+        }
+      }, 8);
+    }
     function setUI(v) {
       var n = Math.max(0, Math.min(100, Math.floor(v)));
       pct.textContent = String(n).padStart(3, '0');
@@ -1080,14 +1119,14 @@
       else target = 70 + (fontsReady ? 12 : 0) + (loaded ? 16 : 0);
       if (el >= maxDur) target = 100;
       p = Math.min(target, p + Math.max(0.6, (target - p) * 0.14));
-      if (target >= 100 && p > 99.4) { setUI(100); return finish(); }
+      if (target >= 100 && (typing || lineQueue.length || nextLine < lines.length)) p = Math.min(p, 99);
+      if (target >= 100 && p > 99.4 && !typing && !lineQueue.length && nextLine >= lines.length) { setUI(100); return finish(); }
       setUI(p);
-      while (log && nextLine < lines.length && p >= lines[nextLine][1]) {
-        var item = lines[nextLine++];
-        var span = document.createElement('span');
-        span.innerHTML = item[0];
-        log.appendChild(span);
+      while (nextLine < lines.length && p >= lines[nextLine][1]) {
+        lineQueue.push(lines[nextLine][0]);
+        nextLine++;
       }
+      if (lineQueue.length) typeNext();
       requestAnimationFrame(tick);
     }
     boot.addEventListener('click', finish);
