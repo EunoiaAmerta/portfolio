@@ -274,6 +274,7 @@
   .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(64px,11vw,132px);line-height:.95;letter-spacing:-.02em;margin:18px 0 0}
   .hero h1 em{font-style:italic;color:var(--accent)}
   .hero h1 .ch{display:inline-block;opacity:0;transform:translateY(.32em);animation:rise .8s cubic-bezier(.22,.75,.25,1) forwards;animation-delay:calc(var(--i,0) * 55ms)}
+  html.booting:not(.landing) .hero h1 .ch{animation-play-state:paused}
   @keyframes rise{to{opacity:1;transform:none}}
   .hero .horizon{margin-top:46px;height:1px;background:linear-gradient(90deg,rgba(var(--accent-rgb),0),rgba(var(--accent-rgb),.55) 14%,rgba(var(--accent-rgb),.2) 62%,rgba(var(--accent-rgb),0))}
   @media(prefers-reduced-motion:reduce){.hero h1 .ch{opacity:1;transform:none;animation:none}}
@@ -1002,6 +1003,7 @@
       if (done) return;
       done = true;
       timers.forEach(clearTimeout);
+      root.classList.add('landing');
       setUI(100);
       if (log) log.innerHTML = '';
       boot.classList.add('assembled');
@@ -1034,12 +1036,14 @@
         setTimeout(function () { boot.classList.add('boot-done'); }, 520);
         setTimeout(function () {
           root.classList.remove('booting');
+          root.classList.remove('landing');
           if (boot.parentNode) boot.parentNode.removeChild(boot);
         }, 1150);
       } else {
         boot.classList.add('boot-done');
         setTimeout(function () {
           root.classList.remove('booting');
+          root.classList.remove('landing');
           if (boot.parentNode) boot.parentNode.removeChild(boot);
         }, 900);
       }
