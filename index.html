@@ -193,6 +193,13 @@
   .btn.primary:hover{background:#e7dcc7;border-color:#e7dcc7}
 
 
+
+  /* scroll reveal */
+  .reveal{opacity:0;transform:translateY(14px);
+    transition:opacity .55s cubic-bezier(.2,.7,.2,1) var(--rd,0ms),transform .55s cubic-bezier(.2,.7,.2,1) var(--rd,0ms)}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
   /* hero sigil: satellite orbit */
   .hero .sigil .l-spin{transform-box:view-box;transform-origin:180px 180px;animation:heroOrbit 18s linear infinite}
   .hero .sigil.orbit-paused .l-spin{animation-play-state:paused}
@@ -1376,6 +1383,52 @@
       entries.forEach(function (e) { heroSig.classList.toggle('orbit-paused', !e.isIntersecting); });
     }, { threshold: 0.05 });
     io.observe(heroSig);
+  })();
+</script>
+
+<script>
+  (function () {
+    if (!('IntersectionObserver' in window)) return;
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var groups = [
+      ['.sec-head', 0],
+      ['.metrics .metric', 70],
+      ['.project', 0],
+      ['.exp', 0],
+      ['.skill-group', 80],
+      ['.edu > div', 90],
+      ['.contact .wrap > *', 80]
+    ];
+    var els = [];
+    groups.forEach(function (g) {
+      var list = document.querySelectorAll(g[0]);
+      Array.prototype.forEach.call(list, function (el, i) {
+        el.classList.add('reveal');
+        el.style.setProperty('--rd', (i * g[1]) + 'ms');
+        els.push(el);
+      });
+    });
+    var started = false;
+    function start() {
+      if (started) return;
+      started = true;
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+      els.forEach(function (el) { io.observe(el); });
+    }
+    var root = document.documentElement;
+    if (root.classList.contains('booting')) {
+      var mo = new MutationObserver(function () {
+        if (!root.classList.contains('booting')) { mo.disconnect(); start(); }
+      });
+      mo.observe(root, { attributes: true, attributeFilter: ['class'] });
+      setTimeout(function () { if (!started) start(); }, 4500);
+    } else {
+      start();
+    }
   })();
 </script>
 </body>
