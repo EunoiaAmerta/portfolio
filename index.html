@@ -21,14 +21,9 @@
 <meta name="theme-color" content="#0c0907">
 <script>
   (function () {
-    var t = 'original';
-    try { t = localStorage.getItem('theme') || 'original'; } catch (e) {}
-    if (['original', 'sand', 'mono', 'plain'].indexOf(t) < 0) t = 'original';
-    document.documentElement.setAttribute('data-theme', t);
     var lg = 'en'; try { lg = localStorage.getItem('lang') || 'en'; } catch (e) {}
     document.documentElement.lang = (lg === 'id') ? 'id' : 'en';
     try {
-      if (t === 'mono' || t === 'plain') return;
       if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       document.documentElement.classList.add('booting');
     } catch (e) {}
@@ -56,9 +51,9 @@
     --line-strong:rgba(var(--accent-rgb),.32);
     --text:#f4e9d8;
     --muted:#c0ac8f;
-    --accent:#e0a458; --accent-rgb:224,170,96;
-    --accent-ink:#1a1208;
-    --glow-a:rgba(224,164,92,.14);
+    --accent:#d9cdb6; --accent-rgb:217,205,182;
+    --accent-ink:#17130c;
+    --glow-a:rgba(216,205,182,.10);
     --glow-b:rgba(170,80,35,.07);
     --frame-top:#221810;
     --frame-bottom:#150f0a;
@@ -67,9 +62,9 @@
     --frame-bg-a:rgba(var(--accent-rgb),.12);
     --frame-bg-b:#191310;
     --frame-bg-c:#0f0b08;
-    --bezel-a:#4a3826;
+    --bezel-a:#3a3329;
     --bezel-b:#17110b;
-    --bezel-c:#39291a;
+    --bezel-c:#2a251d;
     --tag-ink:#e0d2b8;
     --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
     --sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
@@ -174,7 +169,6 @@
   .pal-empty{padding:18px 12px;color:var(--muted);font-size:13px}
   .pal-foot{display:flex;gap:16px;padding:10px 16px;border-top:1px solid var(--line);font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
   .pal-foot b{color:var(--text);font-weight:500}
-  html[data-theme="mono"] .pal,html[data-theme="plain"] .pal{background:rgba(4,4,4,.8)}
 
 
   /* skip link + focus rings */
@@ -186,65 +180,9 @@
   .pal-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .lang-btn{appearance:none;border:1px solid var(--line-strong);background:transparent;color:var(--muted);font-family:var(--mono);font-size:10.5px;line-height:1;letter-spacing:.1em;padding:8px 10px;border-radius:999px;cursor:pointer}
   .lang-btn:hover{border-color:var(--accent);color:var(--accent)}
-  /* theme picker */
   .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-  .theme-pick{display:inline-flex}
-  .theme-pick select{appearance:none;-webkit-appearance:none;background:transparent;border:1px solid var(--line-strong);color:var(--muted);
-    font-family:var(--mono);font-size:10.5px;line-height:1;letter-spacing:.14em;text-transform:uppercase;padding:8px 26px 8px 14px;border-radius:999px;cursor:pointer;
-    background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);
-    background-position:calc(100% - 14px) 50%,calc(100% - 10px) 50%;background-size:4px 4px,4px 4px;background-repeat:no-repeat}
-  .theme-pick select:hover{border-color:var(--accent);color:var(--text)}
-  .theme-pick option{background:#12100c;color:#f4e9d8}
 
-  /* theme: sand (muted accent) */
-  html[data-theme="sand"]{
-    --accent:#d9cdb6; --accent-rgb:217,205,182; --accent-ink:#17130c;
-    --glow-a:rgba(216,205,182,.10);
-    --bezel-a:#3a3329; --bezel-c:#2a251d;
-  }
-  html[data-theme="sand"] .btn.primary:hover{background:#e7dcc7;border-color:#e7dcc7}
-
-  /* theme: mono */
-  html[data-theme="mono"]{
-    --accent:#efe6d6; --accent-rgb:239,230,214; --accent-ink:#0c0907;
-    --line:rgba(255,255,255,.10); --line-strong:rgba(255,255,255,.22);
-    --glow-a:rgba(255,255,255,.045); --glow-b:transparent;
-    --tag-ink:#e9e3d6;
-    --bezel-a:#3a3a3a; --bezel-b:#151515; --bezel-c:#2c2c2c;
-    --frame-bg-a:rgba(255,255,255,.05);
-  }
-  html[data-theme="mono"] .marquee,
-  html[data-theme="mono"] .statusbar,
-  html[data-theme="mono"] .sec-head::before{display:none}
-  html[data-theme="mono"] .btn.primary:hover{background:#fbf4e7;border-color:#fbf4e7}
-  html[data-theme="mono"] .dot,
-  html[data-theme="plain"] .dot{background:var(--accent);box-shadow:0 0 0 3px rgba(255,255,255,.12)}
-  html[data-theme="mono"] .hero .horizon,
-  html[data-theme="plain"] .hero .horizon{background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.45) 14%,rgba(255,255,255,.15) 62%,rgba(255,255,255,0))}
-  html[data-theme="mono"] body::before{opacity:.5}
-
-  /* theme: plain */
-  html[data-theme="plain"]{
-    --accent:#efe6d6; --accent-rgb:239,230,214; --accent-ink:#0c0907;
-    --line:rgba(255,255,255,.10); --line-strong:rgba(255,255,255,.22);
-    --glow-a:rgba(255,255,255,.045); --glow-b:transparent;
-    --tag-ink:#e9e3d6;
-    --bezel-a:#3a3a3a; --bezel-b:#151515; --bezel-c:#2c2c2c;
-    --serif:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  }
-  html[data-theme="plain"] .marquee,
-  html[data-theme="plain"] .statusbar,
-  html[data-theme="plain"] .sec-head::before,
-  html[data-theme="plain"] .hero .sigil{display:none}
-  html[data-theme="plain"] .btn.primary:hover{background:#fbf4e7;border-color:#fbf4e7}
-  html[data-theme="plain"] .hero h1{font-weight:600;font-size:clamp(48px,8.4vw,104px);letter-spacing:-.045em}
-  html[data-theme="plain"] .sec-head h2,
-  html[data-theme="plain"] .contact h2,
-  html[data-theme="plain"] .metric b{font-weight:600;letter-spacing:-.035em}
-  html[data-theme="plain"] .metric b{font-size:clamp(26px,3.2vw,38px)}
-  html[data-theme="plain"] .brand{font-weight:700;letter-spacing:-.02em}
-  html[data-theme="plain"] .overlay-list .ot{font-weight:600;letter-spacing:-.03em}
-  html[data-theme="plain"] .phone{border-radius:20px;padding:4px}
+  .btn.primary:hover{background:#e7dcc7;border-color:#e7dcc7}
 
   /* boot overlay */
   .boot{display:none}
@@ -573,15 +511,6 @@
         <a href="#contact"><span class="n">04</span>Contact</a>
       </nav>
       <button class="lang-btn" id="langBtn" type="button" aria-label="Switch to Bahasa Indonesia">ID</button>
-      <label class="theme-pick">
-        <span class="sr-only">Theme</span>
-        <select id="themeSelect" aria-label="Theme">
-          <option value="original">Original</option>
-          <option value="sand">Sand</option>
-          <option value="mono">Mono</option>
-          <option value="plain">Plain</option>
-        </select>
-      </label>
       <button class="kbd-btn" id="palOpenNav" type="button" aria-label="Open command palette">⌘K</button>
       <button class="index-btn" id="indexOpen" aria-haspopup="dialog" aria-controls="indexOverlay">Index</button>
     </div>
@@ -1128,28 +1057,6 @@
 </script>
 <script>
   (function () {
-    var sel = document.getElementById('themeSelect');
-    var root = document.documentElement;
-    if (!sel) return;
-    function current() {
-      var t = root.getAttribute('data-theme');
-      return ['original', 'sand', 'mono', 'plain'].indexOf(t) >= 0 ? t : 'original';
-    }
-    sel.value = current();
-    sel.addEventListener('change', function () {
-      var t = sel.value;
-      root.setAttribute('data-theme', t);
-      try { localStorage.setItem('theme', t); } catch (e) {}
-      var boot = document.getElementById('boot');
-      if (boot && (t === 'mono' || t === 'plain')) {
-        boot.parentNode && boot.parentNode.removeChild(boot);
-        root.classList.remove('booting');
-      }
-    });
-  })();
-</script>
-<script>
-  (function () {
     var els = [document.getElementById('wibClock'), document.getElementById('bootClock')];
     if (!els[0] && !els[1]) return;
     var fmt;
@@ -1200,21 +1107,12 @@
       { g: 'Action', t: 'WhatsApp — +62 822-2412-4552', u: 'https://wa.me/6282224124552', hint: 'chat' },
       { g: 'Action', t: 'Email — anugrahtriputra5@gmail.com', u: 'mailto:anugrahtriputra5@gmail.com', hint: 'mail' },
       { g: 'Action', t: 'GitHub — EunoiaAmerta', u: 'https://github.com/EunoiaAmerta', hint: 'code' },
-      { g: 'Action', t: 'LinkedIn — anugrahtriputra', u: 'https://linkedin.com/in/anugrahtriputra', hint: 'profile' },
-      { g: 'Theme', t: 'Theme: Original (amber)', th: 'original', hint: 'theme' },
-      { g: 'Theme', t: 'Theme: Sand (muted accent)', th: 'sand', hint: 'theme' },
-      { g: 'Theme', t: 'Theme: Mono (formal)', th: 'mono', hint: 'theme' },
-      { g: 'Theme', t: 'Theme: Plain (formal sans)', th: 'plain', hint: 'theme' }
+      { g: 'Action', t: 'LinkedIn — anugrahtriputra', u: 'https://linkedin.com/in/anugrahtriputra', hint: 'profile' }
     ];
     var items = [], active = 0, lastFocus = null;
 
-    function applyTheme(t) {
-      var sel = document.getElementById('themeSelect');
-      if (sel) { sel.value = t; sel.dispatchEvent(new Event('change', { bubbles: true })); }
-    }
     function run(cmd) {
       close();
-      if (cmd.th) { applyTheme(cmd.th); return; }
       if (cmd.u) { window.open(cmd.u, '_blank', 'noopener'); return; }
       if (cmd.h) {
         if (cmd.h.charAt(0) === '#') {
