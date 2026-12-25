@@ -192,6 +192,13 @@
 
   .btn.primary:hover{background:#e7dcc7;border-color:#e7dcc7}
 
+
+  /* hero sigil: satellite orbit */
+  .hero .sigil .l-spin{transform-box:view-box;transform-origin:180px 180px;animation:heroOrbit 18s linear infinite}
+  .hero .sigil.orbit-paused .l-spin{animation-play-state:paused}
+  @keyframes heroOrbit{to{transform:rotate(360deg)}}
+  @media(prefers-reduced-motion:reduce){.hero .sigil .l-spin{animation:none}}
+
   /* boot overlay */
   .boot{display:none}
   html.booting .boot{display:flex}
@@ -1358,6 +1365,17 @@
       apply();
     });
     apply();
+  })();
+</script>
+
+<script>
+  (function () {
+    var heroSig = document.querySelector('.hero .sigil');
+    if (!heroSig || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { heroSig.classList.toggle('orbit-paused', !e.isIntersecting); });
+    }, { threshold: 0.05 });
+    io.observe(heroSig);
   })();
 </script>
 </body>
