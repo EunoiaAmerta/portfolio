@@ -72,7 +72,7 @@
     --max:1080px;
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;overflow-y:scroll}
   body{
     margin:0;background:var(--bg);color:var(--text);
     font-family:var(--sans);font-size:16px;line-height:1.62;
@@ -211,16 +211,17 @@
   html.booting .boot{display:flex}
   html.booting body{overflow:hidden}
   .boot{position:fixed;inset:0;z-index:200;background:#070605;flex-direction:column;align-items:center;justify-content:center;
-    clip-path:inset(0 0 0 0);transition:clip-path .85s cubic-bezier(.72,0,.18,1),opacity .5s ease}
+    transition:background-color .7s ease}
   .boot::before{content:"";position:absolute;inset:0;pointer-events:none;
     background-image:radial-gradient(rgba(var(--accent-rgb),.12) 1px,transparent 1px);background-size:7px 7px;
     -webkit-mask-image:radial-gradient(90% 80% at 50% 45%,#000 20%,transparent 80%);mask-image:radial-gradient(90% 80% at 50% 45%,#000 20%,transparent 80%)}
-  .boot.boot-done{clip-path:inset(0 0 100% 0);opacity:.85}
+  .boot.boot-done{background-color:transparent}
+  .boot.boot-done::before{opacity:0;transition:opacity .45s ease}
   .boot-top,.boot-bottom{position:absolute;left:24px;right:24px;display:flex;align-items:center;justify-content:space-between;gap:18px;
     font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
   .boot-top{top:22px}
   .boot-bottom{bottom:24px}
-  .boot-log{min-height:74px;margin-top:16px;text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);line-height:1.85}
+  .boot-log{height:84px;overflow:hidden;margin-top:16px;text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);line-height:1.85}
   .boot-log span{display:block;opacity:.42;transition:opacity .25s ease}
   .boot-log span.cur{opacity:1}
   .boot-log span.old{opacity:.36}
@@ -291,9 +292,12 @@
   /* sigil */
   .hero{position:relative;overflow:hidden}
   .hero .wrap{position:relative}
-  .hero .sigil{position:absolute;right:1%;top:9%;width:min(38vw,440px);height:auto;color:var(--accent);opacity:.18;pointer-events:none;z-index:0}
+  .hero .sigil{position:absolute;right:1%;top:9%;width:min(38vw,440px);height:auto;color:var(--accent);opacity:var(--sig-op,.18);pointer-events:none;z-index:0;transition:opacity .4s ease .05s}
+  html.booting .hero .sigil{opacity:0}
+  html.booting .hero .sigil .l-spin{animation-play-state:paused}
+  html.booting.landing .hero .sigil{opacity:var(--sig-op,.18)}
   .hero .wrap > *:not(.sigil){position:relative;z-index:1}
-  @media(max-width:900px){.hero .sigil{width:66vw;right:-14%;top:4%;opacity:.06}}
+  @media(max-width:900px){.hero .sigil{width:66vw;right:-14%;top:4%;--sig-op:.06}}
 
   /* hero */
   .hero{padding:120px 0 78px}
@@ -1068,9 +1072,7 @@
     function finish() {
       if (done) return;
       done = true;
-      root.classList.add('landing');
       setUI(100);
-      if (log) log.innerHTML = '';
       boot.classList.add('assembled');
       if (spin) {
         var spun = performance.now() - start - 660;
@@ -1097,8 +1099,9 @@
           };
         }
       }
+      boot.classList.add('boot-done');
       boot.querySelectorAll('.boot-top, .boot-bottom, .boot-log, .boot-sweep').forEach(function (el) {
-        el.style.transition = 'opacity .5s ease';
+        el.style.transition = 'opacity .35s ease';
         el.style.opacity = '0';
       });
       if (move && sigil) {
@@ -1110,14 +1113,19 @@
         sigil.style.transition = 'transform .95s cubic-bezier(.65,0,.15,1), opacity .95s ease';
         sigil.style.transform = 'translate(' + move.dx.toFixed(1) + 'px,' + move.dy.toFixed(1) + 'px) scale(' + move.s.toFixed(3) + ')';
         sigil.style.opacity = '0.18';
-        setTimeout(function () { boot.classList.add('boot-done'); }, 520);
+        setTimeout(function () {
+          root.classList.add('landing');
+          sigil.style.transition = 'opacity .35s ease';
+          sigil.style.opacity = '0';
+        }, 900);
         setTimeout(function () {
           root.classList.remove('booting');
           root.classList.remove('landing');
           if (boot.parentNode) boot.parentNode.removeChild(boot);
-        }, 1150);
+        }, 1300);
       } else {
         boot.classList.add('boot-done');
+        root.classList.add('landing');
         setTimeout(function () {
           root.classList.remove('booting');
           root.classList.remove('landing');
