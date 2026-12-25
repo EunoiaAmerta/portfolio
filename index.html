@@ -1005,7 +1005,7 @@
       var lim = Math.max(180, window.innerHeight - 190);
       if (hw > 0) sigil.style.width = Math.min(hw, lim) + 'px';
     }
-    var minDur = 1100, maxDur = 3200, start = performance.now(), done = false;
+    var minDur = 2400, maxDur = 4000, start = performance.now(), done = false;
     var fontsReady = !document.fonts, loaded = document.readyState === 'complete';
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(function () { fontsReady = true; });
@@ -1051,7 +1051,7 @@
           typing = false;
           typeNext();
         }
-      }, 8);
+      }, 12);
     }
     function setUI(v) {
       var n = Math.max(0, Math.min(100, Math.floor(v)));
