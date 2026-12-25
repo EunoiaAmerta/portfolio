@@ -109,9 +109,17 @@ footer{border-top:1px solid var(--line);padding:26px 0 56px;color:var(--muted);f
   html[data-theme="plain"] h1,html[data-theme="plain"] h2{font-weight:600;letter-spacing:-.025em}
   html[data-theme="plain"] .brand{font-weight:700;letter-spacing:-.02em}
 
+
+  /* skip link + focus rings */
+  .skip{position:absolute;left:12px;top:-48px;z-index:220;background:#15110c;color:var(--text);border:1px solid var(--line-strong);
+    padding:10px 14px;border-radius:8px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;transition:top .16s ease}
+  .skip:focus{top:12px}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
 </style>
 </head>
 <body>
+<a class="skip" href="#content">Skip to content</a>
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="../../index.html">Graha<span>.</span></a>
@@ -119,7 +127,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 56px;color:var(--muted);f
     <a class="back" href="../../index.html#work">← Back to work</a></span>
   </div>
 </header>
-<main>
+<main id="content">
 
   <div class="wrap">
     <div class="hero">
